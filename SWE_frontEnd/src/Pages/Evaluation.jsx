@@ -5,8 +5,9 @@ import { Loader2, AlertCircle } from "lucide-react";
 import SearchBox from "../Components/evaluation/SearchBox";
 import EvaluationResults from "../Components/evaluation/EvaluationResults";
 import ReviewWizardModal from "../Components/evaluation/ReviewWizardModal";
+import { API_BASE as API_ROOT } from "../utils/api";
 
-const API_BASE = "https://swe-78u0.onrender.com/api/evaluations";
+const API_BASE = `${API_ROOT}/evaluations`;
 
 export default function Evaluation() {
   const [tab, setTab] = useState("doctor");
@@ -88,7 +89,7 @@ export default function Evaluation() {
   };
 
   return (
-    <div dir="rtl" className="w-full min-h-screen bg-[#faf5ef] font-custom p-4 md:p-8 pb-36 flex flex-col">
+    <div dir="rtl" className="w-full min-h-screen bg-cream-page font-custom p-4 md:p-8 pb-36 flex flex-col">
       <div className="max-w-4xl mx-auto w-full flex-1 mb-16">
         <header className="text-center mb-8">
           <p className="text-sm font-bold text-amber-800/60 mb-2">

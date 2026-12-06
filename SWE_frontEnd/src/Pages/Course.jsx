@@ -6,9 +6,10 @@ import {Exams} from "../Components/course/Exams";
 import AddContentModel from "../Components/course/AddContentModel";
 import AddExamModel from "../Components/course/AddExamModel";
 import {getCurrentUser, normalizeContent, buildTree, formatDate, getCourseFromCatalog} from "../Components/course/course";
+import { API_BASE as API_ROOT } from "../utils/api";
 
 
-const API_BASE = "https://swe-78u0.onrender.com/api";
+const API_BASE = `${API_ROOT}`;
 
 
 export default function Course() {
@@ -543,8 +544,8 @@ export default function Course() {
         dir="rtl"
         className={`group rounded-2xl border transition-all ${
           completed
-            ? "border-[#f28c28] bg-[#fff5e8]"
-            : "border-[#e8dfd4] bg-white"
+            ? "border-brand bg-cream-warm"
+            : "border-line-2 bg-white"
         }`}
       >
         <div className="flex items-center gap-4 p-4">
@@ -559,8 +560,8 @@ export default function Course() {
             }
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
               completed
-                ? "border-[#f28c28] bg-[#f28c28] text-white"
-                : "border-[#d9d0c5] bg-white text-transparent hover:border-[#f28c28]"
+                ? "border-brand bg-brand text-white"
+                : "border-line-strong bg-white text-transparent hover:border-brand"
             } ${
               saving
                 ? "cursor-wait opacity-60"
@@ -572,7 +573,7 @@ export default function Course() {
           </button>
 
           <div className="min-w-0 flex-1">
-            <h3 className="font-bold text-[#172033]">
+            <h3 className="font-bold text-ink">
               {lecture.title}
             </h3>
 
@@ -586,8 +587,8 @@ export default function Course() {
           <span
             className={`hidden rounded-full px-3 py-1 text-xs font-bold sm:block ${
               completed
-                ? "bg-[#f28c28]/15 text-[#c66d0c]"
-                : "bg-[#faf7f2] text-gray-500"
+                ? "bg-brand/15 text-brand-dark"
+                : "bg-cream-page-alt text-gray-500"
             }`}
           >
             {completed
@@ -604,12 +605,12 @@ export default function Course() {
     return (
       <div
         dir="rtl"
-        className="min-h-screen bg-[#faf7f2] flex items-center justify-center px-6 text-right"
+        className="min-h-screen bg-cream-page-alt flex items-center justify-center px-6 text-right"
       >
-        <div className="rounded-3xl border border-[#e8dfd4] bg-white px-10 py-8 text-center shadow-sm">
-          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#f28c28]/20 border-t-[#f28c28]" />
+        <div className="rounded-3xl border border-line-2 bg-white px-10 py-8 text-center shadow-sm">
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-brand/20 border-t-brand" />
 
-          <p className="font-bold text-[#172033]">
+          <p className="font-bold text-ink">
             جاري تحميل المادة...
           </p>
         </div>
@@ -622,15 +623,15 @@ export default function Course() {
     return (
       <div
         dir="rtl"
-        className="min-h-screen bg-[#faf7f2] flex items-center justify-center px-6 text-right"
+        className="min-h-screen bg-cream-page-alt flex items-center justify-center px-6 text-right"
       >
-        <div className="max-w-md rounded-3xl border border-[#e8dfd4] bg-white p-8 text-center shadow-sm">
+        <div className="max-w-md rounded-3xl border border-line-2 bg-white p-8 text-center shadow-sm">
 
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#fff1d6] text-3xl">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-tint text-3xl">
             📚
           </div>
 
-          <h1 className="text-2xl font-black text-[#172033]">
+          <h1 className="text-2xl font-black text-ink">
             المادة غير موجودة
           </h1>
 
@@ -642,7 +643,7 @@ export default function Course() {
             onClick={() =>
               navigate("/dashboard")
             }
-            className="mt-6 rounded-xl bg-[#172033] px-6 py-3 font-bold text-white transition hover:opacity-90"
+            className="mt-6 rounded-xl bg-ink px-6 py-3 font-bold text-white transition hover:opacity-90"
           >
             العودة للوحة التحكم
           </button>
@@ -653,7 +654,7 @@ export default function Course() {
 
   // Main
   return (
-    <div dir="rtl" className=" min-h-screen bg-[#faf7f2] px-4 py-8 text-right md:px-8">
+    <div dir="rtl" className=" min-h-screen bg-cream-page-alt px-4 py-8 text-right md:px-8">
       <div className="font-custom mx-auto max-w-6xl">
 
         {/* Header */}

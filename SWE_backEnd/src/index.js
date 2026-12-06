@@ -11,13 +11,12 @@ const evaluationRoutes = require('./routes/evaluations.js');
 const authRoutes = require('./routes/auth.js');
 const adminRoutes = require('./routes/admin.js');
 const courseRoutes = require("./routes/course.js");
+const planRoutes = require("./routes/plan.js");
 
 
 const app = express();
 const PORT = process.env.PORT || 8000;
 app.use(helmet());
-app.use(rateLimit({ windowMs:15*60*1000, max:100 }));
-
 // Middleware
 app.use(cors({
   origin: function (origin, callback) {
@@ -42,6 +41,17 @@ app.use(cors({
     "Authorization"
   ]
 }));
+
+// Runs after CORS so a blocked request still carries CORS headers (otherwise the browser
+// only reports "Failed to fetch"). Preflight OPTIONS requests are not counted.
+// One dashboard visit makes ~25 requests, so keep the limit well above that.
+app.use(rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: Number(process.env.RATE_LIMIT_MAX) || 300,
+  skip: (req) => req.method === "OPTIONS",
+  message: { error: "طلبات كثيرة جداً، حاول مرة أخرى بعد قليل." },
+}));
+
 app.use(express.json());
 
 // Routes
@@ -54,6 +64,7 @@ app.use('/api/contacts', contactRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use("/api/courses", courseRoutes);
+app.use("/api/plan", planRoutes);
 
 const startServer = async () => {
   await connectDB();

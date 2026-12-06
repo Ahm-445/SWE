@@ -44,8 +44,8 @@ export default function Countdown({ date }) {
       dir="rtl"
       className="mt-3 flex flex-wrap gap-2"
     >
-      <div className="rounded-xl bg-[#fff1d6] px-3 py-2 text-center">
-        <p className="text-lg font-black text-[#172033]">
+      <div className="rounded-xl bg-brand-tint px-3 py-2 text-center">
+        <p className="text-lg font-black text-ink">
           {time.days}
         </p>
         <p className="text-xs text-gray-500">

@@ -5,6 +5,15 @@
     <link rel="icon" type="image/png" href="../public/Logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SWE-KSU</title>
+    <script>
+      // Apply night mode before the first paint so the page doesn't flash light.
+      try {
+        var t = localStorage.getItem("swe_theme");
+        if (t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

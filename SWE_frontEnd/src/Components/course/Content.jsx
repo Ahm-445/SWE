@@ -12,7 +12,7 @@
           <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
-              <h2 className="text-2xl font-black text-[#172033]">
+              <h2 className="text-2xl font-black text-ink">
                 محتوى المادة
               </h2>
 
@@ -29,20 +29,20 @@
                   "chapter"
                 )
               }
-              className="rounded-xl bg-[#f28c28] px-5 py-3 font-bold text-white transition hover:opacity-90"
+              className="rounded-xl bg-brand px-5 py-3 font-bold text-white transition hover:opacity-90"
             >
               + إضافة فصل
             </button>
           </div>
 
           {contentTree.length === 0 ? (
-            <div className="rounded-3xl border border-[#e8dfd4] bg-white p-10 text-center shadow-sm">
+            <div className="rounded-3xl border border-line-2 bg-white p-10 text-center shadow-sm">
 
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#fff1d6] text-3xl">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-tint text-3xl">
                 📖
               </div>
 
-              <h3 className="text-lg font-black text-[#172033]">
+              <h3 className="text-lg font-black text-ink">
                 لا يوجد محتوى حتى الآن
               </h3>
 
@@ -58,7 +58,7 @@
                     "chapter"
                   )
                 }
-                className="mt-5 rounded-xl bg-[#172033] px-5 py-3 font-bold text-white"
+                className="mt-5 rounded-xl bg-ink px-5 py-3 font-bold text-white"
               >
                 إضافة فصل
               </button>
@@ -90,7 +90,7 @@
                   return (
                     <div
                       key={chapter.id}
-                      className="overflow-hidden rounded-3xl border border-[#e8dfd4] bg-white shadow-sm"
+                      className="overflow-hidden rounded-3xl border border-line-2 bg-white shadow-sm"
                     >
 
                       {/* Chapter header */}
@@ -110,13 +110,13 @@
                           className="flex min-w-0 items-center gap-4 text-right"
                         >
 
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fff1d6] font-black text-[#f28c28]">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-tint font-black text-brand">
                             {chapterIndex + 1}
                           </div>
 
                           <div className="min-w-0">
 
-                            <h3 className="truncate text-lg font-black text-[#172033]">
+                            <h3 className="truncate text-lg font-black text-ink">
                               {chapter.title}
                             </h3>
 
@@ -140,7 +140,7 @@
                                 "lecture"
                               )
                             }
-                            className="rounded-xl border border-[#e8dfd4] bg-[#faf7f2] px-4 py-2 text-sm font-bold text-[#172033] transition hover:border-[#f28c28]"
+                            className="rounded-xl border border-line-2 bg-cream-page-alt px-4 py-2 text-sm font-bold text-ink transition hover:border-brand"
                           >
                             + إضافة محاضرة
                           </button>
@@ -152,7 +152,7 @@
                                 chapter.id
                               )
                             }
-                            className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#faf7f2] text-[#172033]"
+                            className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream-page-alt text-ink"
                           >
                             {isExpanded
                               ? "⌃"
@@ -164,7 +164,7 @@
                       {/* Description */}
 
                       {chapter.description && (
-                        <div className="border-t border-[#e8dfd4] px-5 py-4 text-sm leading-7 text-gray-500">
+                        <div className="border-t border-line-2 px-5 py-4 text-sm leading-7 text-gray-500">
                           {chapter.description}
                         </div>
                       )}
@@ -172,11 +172,11 @@
                       {/* Lectures */}
 
                       {isExpanded && (
-                        <div className="border-t border-[#e8dfd4] bg-[#faf7f2] p-4">
+                        <div className="border-t border-line-2 bg-cream-page-alt p-4">
 
                           {chapterLectures.length ===
                           0 ? (
-                            <div className="rounded-2xl border border-dashed border-[#d9d0c5] bg-white p-6 text-center">
+                            <div className="rounded-2xl border border-dashed border-line-strong bg-white p-6 text-center">
 
                               <p className="text-sm text-gray-500">
                                 لا توجد محاضرات في هذا
@@ -191,7 +191,7 @@
                                     "lecture"
                                   )
                                 }
-                                className="mt-3 text-sm font-bold text-[#f28c28]"
+                                className="mt-3 text-sm font-bold text-brand"
                               >
                                 + إضافة محاضرة
                               </button>

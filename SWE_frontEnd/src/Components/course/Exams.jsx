@@ -6,7 +6,7 @@
 
             <div className="font-custom mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                <h2 className="text-2xl font-black text-[#172033]">
+                <h2 className="text-2xl font-black text-ink">
                     الاختبارات
                 </h2>
 
@@ -20,20 +20,20 @@
                 onClick={() =>
                     setShowExamModal(true)
                 }
-                className="rounded-xl bg-[#f28c28] px-5 py-3 font-bold text-white transition hover:opacity-90"
+                className="rounded-xl bg-brand px-5 py-3 font-bold text-white transition hover:opacity-90"
                 >
                 + إضافة اختبار
                 </button>
             </div>
 
             {exams.length === 0 ? (
-                <div className="rounded-3xl border border-[#e8dfd4] bg-white p-10 text-center shadow-sm">
+                <div className="rounded-3xl border border-line-2 bg-white p-10 text-center shadow-sm">
 
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#fff1d6] text-3xl">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-tint text-3xl">
                     📝
                 </div>
 
-                <h3 className="text-lg font-black text-[#172033]">
+                <h3 className="text-lg font-black text-ink">
                     لا توجد اختبارات
                 </h3>
 
@@ -47,7 +47,7 @@
                     onClick={() =>
                     setShowExamModal(true)
                     }
-                    className="mt-5 rounded-xl bg-[#172033] px-5 py-3 font-bold text-white"
+                    className="mt-5 rounded-xl bg-ink px-5 py-3 font-bold text-white"
                 >
                     إضافة اختبار
                 </button>
@@ -74,20 +74,20 @@
                     return (
                     <div
                         key={exam.id}
-                        className="rounded-3xl border border-[#e8dfd4] bg-white p-5 shadow-sm"
+                        className="rounded-3xl border border-line-2 bg-white p-5 shadow-sm"
                     >
 
                         <div className="flex items-start justify-between gap-4">
 
                         <div className="flex min-w-0 items-start gap-3">
 
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff1d6] text-xl">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-xl">
                             📝
                             </div>
 
                             <div className="min-w-0">
 
-                            <h3 className="font-black text-[#172033]">
+                            <h3 className="font-black text-ink">
                                 {exam.name}
                             </h3>
 
@@ -107,7 +107,7 @@
                             </div>
                         </div>
 
-                        <span className="shrink-0 rounded-full bg-[#faf7f2] px-3 py-1 text-xs font-bold text-[#172033]">
+                        <span className="shrink-0 rounded-full bg-cream-page-alt px-3 py-1 text-xs font-bold text-ink">
                             {examProgress}%
                         </span>
                         </div>
@@ -115,10 +115,10 @@
                         <div className="mt-5">
                         <div
                             dir="ltr"
-                            className="h-2 overflow-hidden rounded-full bg-[#e8dfd4]"
+                            className="h-2 overflow-hidden rounded-full bg-line-2"
                         >
                             <div
-                            className="h-full rounded-full bg-[#f28c28] transition-all"
+                            className="h-full rounded-full bg-brand transition-all"
                             style={{
                                 width: `${examProgress}%`,
                             }}
@@ -128,7 +128,7 @@
 
                         <div className="mt-5">
 
-                        <p className="mb-2 text-sm font-bold text-[#172033]">
+                        <p className="mb-2 text-sm font-bold text-ink">
                             الأجزاء الداخلة:
                         </p>
 
@@ -139,7 +139,7 @@
                                 (part) => (
                                 <span
                                     key={part.id}
-                                    className="rounded-lg bg-[#faf7f2] px-3 py-2 text-xs font-bold text-gray-600"
+                                    className="rounded-lg bg-cream-page-alt px-3 py-2 text-xs font-bold text-gray-600"
                                 >
                                     {part.title}
                                 </span>

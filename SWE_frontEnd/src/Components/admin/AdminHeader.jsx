@@ -11,7 +11,7 @@ export default function AdminHeader({
   onLogout,
 }) {
   return (
-        <header className="bg-white rounded-3xl border border-[#e6dfd5] shadow-sm p-5 md:p-7 mb-6">
+        <header className="bg-white rounded-3xl border border-line shadow-sm p-5 md:p-7 mb-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
 
             <div className="flex items-center gap-4">

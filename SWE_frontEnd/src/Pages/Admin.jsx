@@ -7,6 +7,7 @@ import AdminStats from "../Components/admin/AdminStats";
 import AdminError from "../Components/admin/AdminError";
 import AdminCourseManagement from "../Components/admin/AdminCourseManagement";
 import AdminStudents from "../Components/admin/AdminStudents";
+import { API_BASE as API_ROOT } from "../utils/api";
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ export default function AdminDashboard() {
   const [savingContent, setSavingContent] = useState(false);
   const [savingExam, setSavingExam] = useState(false);
 
-  const API_BASE = "https://swe-78u0.onrender.com/api/admin";
+  const API_BASE = `${API_ROOT}/admin`;
 
   // Get token and user information
   const token = localStorage.getItem("token");
@@ -175,11 +176,11 @@ export default function AdminDashboard() {
 
       const [contentResponse, examsResponse] = await Promise.all([
         fetch(
-          `https://swe-78u0.onrender.com/api/courses/${encodeURIComponent(courseId)}/content`,
+          `${API_ROOT}/courses/${encodeURIComponent(courseId)}/content`,
           { headers }
         ),
         fetch(
-          `https://swe-78u0.onrender.com/api/courses/${encodeURIComponent(courseId)}/exams`,
+          `${API_ROOT}/courses/${encodeURIComponent(courseId)}/exams`,
           { headers }
         ),
       ]);
@@ -239,7 +240,7 @@ export default function AdminDashboard() {
       setCourseError("");
 
       const response = await fetch(
-        `https://swe-78u0.onrender.com/api/courses/${encodeURIComponent(selectedCourse)}/admin/content`,
+        `${API_ROOT}/courses/${encodeURIComponent(selectedCourse)}/admin/content`,
         {
           method: "POST",
           headers: {
@@ -294,7 +295,7 @@ export default function AdminDashboard() {
       setCourseError("");
 
       const response = await fetch(
-        `https://swe-78u0.onrender.com/api/courses/${encodeURIComponent(selectedCourse)}/admin/exams`,
+        `${API_ROOT}/courses/${encodeURIComponent(selectedCourse)}/admin/exams`,
         {
           method: "POST",
           headers: {
@@ -347,7 +348,7 @@ export default function AdminDashboard() {
     if(!window.confirm("هل تريد حذف هذا المحتوى؟")) return;
 
     const response = await fetch(
-      `https://swe-78u0.onrender.com/api/courses/${encodeURIComponent(selectedCourse)}/admin/content/${id}`,
+      `${API_ROOT}/courses/${encodeURIComponent(selectedCourse)}/admin/content/${id}`,
       {
         method:"DELETE",
         headers:{
@@ -370,7 +371,7 @@ export default function AdminDashboard() {
     if(!window.confirm("هل تريد حذف هذا الاختبار؟")) return;
 
     const response = await fetch(
-      `https://swe-78u0.onrender.com/api/courses/${encodeURIComponent(selectedCourse)}/admin/exams/${id}`,
+      `${API_ROOT}/courses/${encodeURIComponent(selectedCourse)}/admin/exams/${id}`,
       {
         method:"DELETE",
         headers:{
@@ -404,7 +405,7 @@ export default function AdminDashboard() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#faf5ef] font-custom p-4 md:p-8"
+      className="min-h-screen bg-cream-page font-custom p-4 md:p-8"
     >
       <div className="max-w-7xl mx-auto">
 

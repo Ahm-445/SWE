@@ -24,9 +24,9 @@ export default function AdminStudents({ isLoading, students, approvingId, onAppr
   }, [students, search, levelFilter]);
 
   return (
-    <div className="bg-white rounded-3xl border border-[#e6dfd5] shadow-sm overflow-hidden">
+    <div className="bg-white rounded-3xl border border-line shadow-sm overflow-hidden">
 
-      <div className="p-5 md:p-6 border-b border-[#e6dfd5]">
+      <div className="p-5 md:p-6 border-b border-line">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
             <GraduationCap className="w-5 h-5 text-amber-600" />
@@ -51,7 +51,7 @@ export default function AdminStudents({ isLoading, students, approvingId, onAppr
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="ابحث باسم الطالب أو البريد"
-              className="w-full rounded-xl border border-[#e6dfd5] bg-[#fffdf9] py-3 pr-12 pl-4 outline-none focus:ring-2 focus:ring-amber-200"
+              className="w-full rounded-xl border border-line bg-cream-25b py-3 pr-12 pl-4 outline-none focus:ring-2 focus:ring-amber-200"
             />
           </div>
 
@@ -61,7 +61,7 @@ export default function AdminStudents({ isLoading, students, approvingId, onAppr
             <select
               value={levelFilter}
               onChange={(e) => setLevelFilter(e.target.value)}
-              className="w-full rounded-xl border border-[#e6dfd5] bg-[#fffdf9] py-3 pr-12 pl-4 outline-none"
+              className="w-full rounded-xl border border-line bg-cream-25b py-3 pr-12 pl-4 outline-none"
             >
               <option value="all">كل المستويات</option>
 
@@ -94,7 +94,7 @@ export default function AdminStudents({ isLoading, students, approvingId, onAppr
 
           <table className="w-full min-w-[850px]">
 
-            <thead className="bg-[#fbf8f3]">
+            <thead className="bg-cream-50">
               <tr>
                 <th className="px-6 py-4 text-right text-sm font-extrabول text-gray-600">
                   الطالب
@@ -120,7 +120,7 @@ export default function AdminStudents({ isLoading, students, approvingId, onAppr
 
             <tbody>
               {filteredStudents.map((student) => (
-                <tr key={student.id} className="border-t border-[#eee7de] hover:bg-[#fffdf9] transition">
+                <tr key={student.id} className="border-t border-line-soft hover:bg-cream-25b transition">
 
                   <td className="px-6 py-5">
                     <div className="flex items-center gap-3">

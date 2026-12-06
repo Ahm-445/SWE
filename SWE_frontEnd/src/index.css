@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Night mode: a "dark" class on <html> (set by utils/theme.js) switches the palette below. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 
 @font-face {
   font-family: 'MyCustomFont';
@@ -11,11 +14,41 @@
 
 @theme {
   --font-custom: 'MyCustomFont', sans-serif;
+
+  /* Site palette. Light values are the original colours; .dark below remaps them. */
+  --color-cream-page: #faf5ef;
+  --color-cream-page-alt: #faf7f2;
+  --color-cream-50: #fbf8f3;
+  --color-cream-100: #fdfaf7;
+  --color-cream-25: #fffdfa;
+  --color-cream-warm: #fff5e8;
+  --color-cream-200: #f3eee8;
+  --color-cream-300: #f3e9df;
+  --color-line: #e6dfd5;
+  --color-line-2: #e8dfd4;
+  --color-line-soft: #eee7de;
+  --color-line-strong: #d9d0c5;
+  --color-line-warm: #e8d8c7;
+  --color-ink: #172033;
+  --color-brand: #f28c28;
+  --color-brand-dark: #c66d0c;
+  --color-brand-tint: #fff1d6;
+  --color-brown: #a26d4e;
+  --color-brown-dark: #6d5544;
+  --color-mint: #dce9e5;
+  --color-cream-25b: #fffdf9;
+  --color-cream-25c: #fcfaf7;
+  --color-cream-200b: #f4ede6;
+  --color-cream-300b: #f2e9dc;
+  --color-line-2b: #eadfd5;
+  --color-line-strong-b: #dfd1c5;
+  --color-line-warm-b: #e7d9cc;
+  --color-brown-b: #9a715a;
 }
 
 html, body, #root {
   min-height: 100%;
-  background-color: #faf5ef;
+  background-color: var(--color-cream-page);
   overflow-y: auto;
 }
 
@@ -32,4 +65,94 @@ html, body, #root {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/*
+ * Night mode palette. Tailwind v4 utilities read these variables, so remapping them
+ * restyles every page without per-component dark: classes. Grays are inverted (dark
+ * buttons become light ones), white becomes the card surface, and pale tints become
+ * deep warm tints.
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-cream-page: #14120f;
+  --color-cream-page-alt: #191612;
+  --color-cream-50: #25211c;
+  --color-cream-100: #25211c;
+  --color-cream-25: #221e19;
+  --color-cream-warm: #2a2218;
+  --color-cream-200: #2b2620;
+  --color-cream-300: #2e2821;
+  --color-line: #3a342c;
+  --color-line-2: #3a342c;
+  --color-line-soft: #332d26;
+  --color-line-strong: #4a4339;
+  --color-line-warm: #4a3f33;
+  --color-ink: #f2ece4;
+  --color-brand: #f28c28;
+  --color-brand-dark: #f5a24b;
+  --color-brand-tint: #3a2a12;
+  --color-brown: #d8b49c;
+  --color-brown-dark: #e6cdb8;
+  --color-mint: #1f2e2a;
+  --color-cream-25b: #221e19;
+  --color-cream-25c: #221e19;
+  --color-cream-200b: #2b2620;
+  --color-cream-300b: #2e2821;
+  --color-line-2b: #3a342c;
+  --color-line-strong-b: #4a4339;
+  --color-line-warm-b: #4a3f33;
+  --color-brown-b: #d8b49c;
+
+  --color-white: #1e1b17;
+
+  --color-gray-50: #25211c;
+  --color-gray-100: #2b2620;
+  --color-gray-200: #3a342c;
+  --color-gray-300: #4a4339;
+  --color-gray-400: #8a8175;
+  --color-gray-500: #b3a99c;
+  --color-gray-600: #c7beb2;
+  --color-gray-700: #d9d1c6;
+  --color-gray-800: #ece5db;
+  --color-gray-900: #f2ece4;
+  --color-gray-950: #faf6f0;
+
+  --color-slate-300: #4a4339;
+  --color-slate-500: #b3a99c;
+  --color-slate-600: #c7beb2;
+  --color-slate-700: #d9d1c6;
+  --color-slate-800: #ece5db;
+  --color-slate-900: #f2ece4;
+
+  --color-amber-50: #2a2114;
+  --color-amber-100: #3a2c14;
+  --color-amber-200: #5a4318;
+  --color-amber-300: #7a5a1c;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+
+  --color-orange-100: #3a2410;
+  --color-orange-600: #fb923c;
+
+  --color-red-50: #2c1717;
+  --color-red-100: #3d1c1c;
+  --color-red-200: #5c2626;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+
+  --color-emerald-50: #13261f;
+  --color-emerald-200: #1f4a3a;
+  --color-emerald-700: #6ee7b7;
+
+  --color-green-100: #15301c;
+  --color-green-200: #1f4a2a;
+  --color-green-600: #4ade80;
+  --color-green-700: #86efac;
+
+  --color-blue-100: #172a45;
+  --color-blue-600: #60a5fa;
 }

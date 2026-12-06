@@ -43,7 +43,7 @@ export default function AdminStats({stats}){
           return(
             <div
               key={index}
-              className="bg-white rounded-3xl border border-[#e6dfd5] p-5 shadow-sm"
+              className="bg-white rounded-3xl border border-line p-5 shadow-sm"
             >
 
               <div className="flex items-center justify-between">
@@ -53,15 +53,15 @@ export default function AdminStats({stats}){
                     {card.title}
                   </p>
 
-                  <h3 className="text-3xl font-black text-[#172033] mt-2">
+                  <h3 className="text-3xl font-black text-ink mt-2">
                     {card.value}
                   </h3>
                 </div>
 
 
-                <div className="w-12 h-12 rounded-2xl bg-[#fff1d6] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-brand-tint flex items-center justify-center">
 
-                  <Icon className="text-[#f28c28]"/>
+                  <Icon className="text-brand"/>
 
                 </div>
 

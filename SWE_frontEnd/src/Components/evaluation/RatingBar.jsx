@@ -4,7 +4,7 @@ export default function RatingBar({ label, value, color }) {
     : "0.0";
 
   return (
-    <div className="bg-[#fcfaf7] p-3.5 rounded-2xl border border-[#e6dfd5]">
+    <div className="bg-cream-25c p-3.5 rounded-2xl border border-line">
       <div className="flex justify-between items-center mb-1.5">
         <span className="text-xs font-bold text-gray-700">{label}</span>
         <span className="text-xs font-black text-gray-900">{percent}%</span>

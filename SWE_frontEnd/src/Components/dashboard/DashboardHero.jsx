@@ -1,4 +1,4 @@
-import { GraduationCap, Target } from "lucide-react";
+import { GraduationCap, Settings, Target } from "lucide-react";
 
 export default function DashboardHero({
   user,
@@ -6,9 +6,10 @@ export default function DashboardHero({
   completedCourses,
   totalCourses,
   onLogout,
+  onEditProfile,
 }) {
   return (
-    <section className="relative overflow-hidden bg-white rounded-[2rem] border border-[#e6dfd5] shadow-sm p-6 md:p-8 mb-6">
+    <section className="relative overflow-hidden bg-white rounded-[2rem] border border-line shadow-sm p-6 md:p-8 mb-6">
       <div className="absolute -top-20 -left-20 w-52 h-52 rounded-full bg-amber-100/50 blur-3xl" />
       <div className="absolute -bottom-24 right-10 w-64 h-64 rounded-full bg-orange-100/40 blur-3xl" />
 
@@ -27,9 +28,21 @@ export default function DashboardHero({
             </div>
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-extrabold text-gray-800">
-            أهلاً {user?.name || "بك"} 👋
-          </h1>
+          <div className="flex items-center gap-3">
+            <h1 className="text-3xl md:text-4xl font-extrabold text-gray-800">
+              أهلاً {user?.name || "بك"} 👋
+            </h1>
+            {onEditProfile && (
+              <button
+                onClick={onEditProfile}
+                className="p-2 rounded-xl border border-line bg-cream-50 text-gray-500 hover:text-amber-600 transition"
+                aria-label="تعديل الملف الشخصي"
+                title="الملف الشخصي والمظهر"
+              >
+                <Settings className="w-5 h-5" />
+              </button>
+            )}
+          </div>
 
           <p className="text-gray-500 mt-2">
             خلّنا نتابع تقدمك الأكاديمي خطوة بخطوة.
@@ -45,7 +58,7 @@ export default function DashboardHero({
           </button>
         </div>
 
-        <div className="w-full lg:w-[330px] bg-[#fbf8f3] rounded-3xl border border-[#e6dfd5] p-5">
+        <div className="w-full lg:w-[330px] bg-cream-50 rounded-3xl border border-line p-5">
           <div className="flex items-center justify-between mb-3">
             <div>
               <p className="text-xs text-gray-400 font-bold">
@@ -61,7 +74,7 @@ export default function DashboardHero({
             </div>
           </div>
 
-          <div className="h-3 bg-white rounded-full overflow-hidden border border-[#eee7de]">
+          <div className="h-3 bg-white rounded-full overflow-hidden border border-line-soft">
             <div
               className="h-full bg-amber-500 rounded-full transition-all duration-500"
               style={{ width: `${overallProgress}%` }}

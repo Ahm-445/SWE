@@ -14,21 +14,21 @@ export default function AddExamModel({
 {showExamModal && (
         <div
           dir="rtl"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/40 p-4 text-right backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 text-right backdrop-blur-sm"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#e8dfd4] bg-white shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-line-2 bg-white shadow-2xl">
 
             {/* Header */}
 
-            <div className="flex items-center justify-between border-b border-[#e8dfd4] p-5">
+            <div className="flex items-center justify-between border-b border-line-2 p-5">
 
               <div>
 
-                <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff1d6]">
+                <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint">
                   📝
                 </div>
 
-                <h2 className="text-xl font-black text-[#172033]">
+                <h2 className="text-xl font-black text-ink">
                   إضافة اختبار
                 </h2>
 
@@ -43,7 +43,7 @@ export default function AddExamModel({
                 onClick={() =>
                   setShowExamModal(false)
                 }
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#faf7f2] text-gray-500 transition hover:bg-[#fff1d6]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream-page-alt text-gray-500 transition hover:bg-brand-tint"
               >
                 ×
               </button>
@@ -55,7 +55,7 @@ export default function AddExamModel({
 
               <div>
 
-                <label className="mb-2 block text-sm font-bold text-[#172033]">
+                <label className="mb-2 block text-sm font-bold text-ink">
                   اسم الاختبار
                 </label>
 
@@ -72,7 +72,7 @@ export default function AddExamModel({
                     )
                   }
                   placeholder="مثال: الاختبار النصفي"
-                  className="w-full rounded-xl border border-[#e8dfd4] bg-[#faf7f2] px-4 py-4 text-right outline-none transition focus:border-[#f28c28]"
+                  className="w-full rounded-xl border border-line-2 bg-cream-page-alt px-4 py-4 text-right outline-none transition focus:border-brand"
                 />
               </div>
 
@@ -80,7 +80,7 @@ export default function AddExamModel({
 
               <div>
 
-                <label className="mb-2 block text-sm font-bold text-[#172033]">
+                <label className="mb-2 block text-sm font-bold text-ink">
                   تاريخ الاختبار
                 </label>
 
@@ -96,7 +96,7 @@ export default function AddExamModel({
                     )
                   }
                   dir="ltr"
-                  className="w-full rounded-xl border border-[#e8dfd4] bg-[#faf7f2] px-4 py-4 text-right outline-none transition focus:border-[#f28c28]"
+                  className="w-full rounded-xl border border-line-2 bg-cream-page-alt px-4 py-4 text-right outline-none transition focus:border-brand"
                 />
 
               </div>
@@ -107,7 +107,7 @@ export default function AddExamModel({
 
                 <div className="mb-3 flex items-center justify-between gap-4">
 
-                  <label className="block text-sm font-bold text-[#172033]">
+                  <label className="block text-sm font-bold text-ink">
                     الأجزاء الداخلة في الاختبار
                   </label>
 
@@ -123,12 +123,12 @@ export default function AddExamModel({
 
                 {allLectures.length ===
                 0 ? (
-                  <div className="rounded-2xl border border-[#e8dfd4] bg-[#faf7f2] p-6 text-center text-sm text-gray-500">
+                  <div className="rounded-2xl border border-line-2 bg-cream-page-alt p-6 text-center text-sm text-gray-500">
                     أضف محتوى المادة أولًا حتى
                     تتمكن من ربطه بالاختبار.
                   </div>
                 ) : (
-                  <div className="max-h-72 space-y-2 overflow-y-auto rounded-2xl border border-[#e8dfd4] bg-[#faf7f2] p-3">
+                  <div className="max-h-72 space-y-2 overflow-y-auto rounded-2xl border border-line-2 bg-cream-page-alt p-3">
 
                     {contentTree.map(
                       (chapter) => (
@@ -136,7 +136,7 @@ export default function AddExamModel({
                           key={chapter.id}
                         >
 
-                          <div className="mb-2 rounded-xl bg-white px-3 py-2 font-black text-[#172033]">
+                          <div className="mb-2 rounded-xl bg-white px-3 py-2 font-black text-ink">
                             {chapter.title}
                           </div>
 
@@ -172,22 +172,22 @@ export default function AddExamModel({
                                     }
                                     className={`flex w-full items-center gap-3 rounded-xl border p-3 text-right transition ${
                                       selected
-                                        ? "border-[#f28c28] bg-[#fff1d6]"
-                                        : "border-[#e8dfd4] bg-white hover:border-[#f28c28]"
+                                        ? "border-brand bg-brand-tint"
+                                        : "border-line-2 bg-white hover:border-brand"
                                     }`}
                                   >
 
                                     <span
                                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${
                                         selected
-                                          ? "border-[#f28c28] bg-[#f28c28] text-white"
-                                          : "border-[#d9d0c5] bg-white text-transparent"
+                                          ? "border-brand bg-brand text-white"
+                                          : "border-line-strong bg-white text-transparent"
                                       }`}
                                     >
                                       ✓
                                     </span>
 
-                                    <span className="text-sm font-bold text-[#172033]">
+                                    <span className="text-sm font-bold text-ink">
                                       {
                                         lecture.title
                                       }
@@ -216,7 +216,7 @@ export default function AddExamModel({
                   onClick={() =>
                     setShowExamModal(false)
                   }
-                  className="flex-1 rounded-xl bg-[#f3eee8] px-5 py-4 font-bold text-[#172033]"
+                  className="flex-1 rounded-xl bg-cream-200 px-5 py-4 font-bold text-ink"
                 >
                   إلغاء
                 </button>
@@ -231,7 +231,7 @@ export default function AddExamModel({
                       .length === 0
                   }
                   onClick={addExam}
-                  className="flex-1 rounded-xl bg-[#f28c28] px-5 py-4 font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-brand px-5 py-4 font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {savingExam
                     ? "جاري الحفظ..."

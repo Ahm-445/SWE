@@ -3,6 +3,9 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const User = require("../models/User");
+const UserPlan = require("../models/UserPlan");
+const { authenticate } = require("../middlewares/authMiddleware");
+const { LEVEL_KEYS } = require("../data/curriculum");
 const validator = require("validator");
 const { sendVerificationCode } = require("../services/email");
 
@@ -293,6 +296,50 @@ router.post("/forgot-password/verify", async (req, res) => {
 });
 
 // Login Route
+const publicUser = (user) => ({
+  id: user.id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+  term_level: user.term_level,
+});
+
+// Updates the signed-in student's name and level. Changing the level resets the study plan.
+router.patch("/me", authenticate, async (req, res) => {
+  try {
+    const user = await User.findByPk(req.user.id);
+    if (!user) return res.status(404).json({ error: "User not found." });
+
+    const { name, term_level } = req.body || {};
+
+    if (name !== undefined) {
+      const cleanName = String(name).trim();
+      if (cleanName.length < 2 || cleanName.length > 60) {
+        return res.status(400).json({ error: "الاسم يجب أن يكون بين 2 و 60 حرفاً." });
+      }
+      user.name = validator.escape(cleanName);
+    }
+
+    let planReset = false;
+    if (term_level !== undefined) {
+      const level = String(term_level).trim();
+      if (!LEVEL_KEYS.includes(level)) {
+        return res.status(400).json({ error: "المستوى غير صحيح." });
+      }
+      if (level !== user.term_level) {
+        user.term_level = level;
+        planReset = (await UserPlan.destroy({ where: { user_id: user.id } })) > 0;
+      }
+    }
+
+    await user.save();
+    res.json({ user: publicUser(user), planReset });
+  } catch (error) {
+    console.error("Update profile error:", error);
+    res.status(500).json({ error: "تعذر تحديث الملف الشخصي." });
+  }
+});
+
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;

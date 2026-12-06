@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import Countdown from "../common/Countdown";
+import { API_BASE as API_ROOT } from "../../utils/api";
 
-const API_BASE = "https://swe-78u0.onrender.com/api";
+const API_BASE = `${API_ROOT}`;
 
 
 function formatExamDate(date) {
@@ -87,22 +88,22 @@ export default function UpcomingExams({ courses = [] }) {
   
   return (
     <aside dir="rtl" className=" w-full xl:w-[330px] mb-10 shrink-0 ">
-      <div className=" bg-white rounded-3xl border border-[#e6dfd5] shadow-sm overflow-hidden ">
+      <div className=" bg-white rounded-3xl border border-line shadow-sm overflow-hidden ">
 
         {/* Header */}
 
-        <div className=" p-4 md:p-5 border-b border-[#eee7de] ">
+        <div className=" p-4 md:p-5 border-b border-line-soft ">
           <div className=" flex items-center gap-3 ">
-            <div className=" w-10 h-10 rounded-2xl bg-[#fff1d6] flex items-center justify-center ">
+            <div className=" w-10 h-10 rounded-2xl bg-brand-tint flex items-center justify-center ">
 
               <CalendarDays
                 size={20}
-                className="text-[#f28c28]"
+                className="text-brand"
               />
             </div>
 
             <div>
-              <h2 className=" text-lg md:text-xl font-black text-[#172033] ">
+              <h2 className=" text-lg md:text-xl font-black text-ink ">
                 الاختبارات القادمة
               </h2>
 
@@ -125,16 +126,16 @@ export default function UpcomingExams({ courses = [] }) {
               لا توجد اختبارات
             </p>
           ) : exams.map((exam)=>(
-            <div key={exam.id} className=" rounded-2xl border border-[#eee7de] p-3 md:p-4  hover:shadow-md transition ">
+            <div key={exam.id} className=" rounded-2xl border border-line-soft p-3 md:p-4  hover:shadow-md transition ">
               <div className="flex items-center justify-between gap-3">
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-black text-[#f28c28]">
+                  <p className="text-xs font-black text-brand">
                     {exam.courseId}
                   </p>
 
-                  <h3 className="text-sm font-black text-[#172033] truncate">
+                  <h3 className="text-sm font-black text-ink truncate">
                     {exam.courseName}
                   </h3>
 

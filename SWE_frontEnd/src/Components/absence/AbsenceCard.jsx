@@ -7,34 +7,37 @@ import {
   BookOpen,
   Minus,
 } from "lucide-react";
+import { getAbsenceStats } from "../../utils/absence";
 
 // بطاقة حساب الغياب للمقرر
 export default function AbsenceCard({ course, onUpdateHours, onSetExactHours, onRemove }) {
-  const weeklyHours = course.lecture + course.lab + course.tutorial;
-  const totalSemesterHours = weeklyHours * 14;
-  const maxAllowedAbsenceHours = Math.floor(totalSemesterHours * 0.25);
-  
-  const absentHours = course.absentHours || 0;
-  const percentage = totalSemesterHours > 0 ? ((absentHours / totalSemesterHours) * 100) : 0;
-  const remainingHours = Math.max(0, maxAllowedAbsenceHours - absentHours);
+  const {
+    weeklyHours,
+    totalSemesterHours,
+    maxAllowedAbsenceHours,
+    absentHours,
+    percentage,
+    remainingHours,
+    status,
+  } = getAbsenceStats(course);
 
   // تحديد الحالة
   let statusBadge = { label: "في أمان", color: "bg-emerald-50 text-emerald-700 border-emerald-200", barColor: "bg-emerald-500", icon: ShieldCheck };
-  if (absentHours > maxAllowedAbsenceHours) {
+  if (status === "denied") {
     statusBadge = { label: "محروم (تجاوزت الحد)", color: "bg-red-50 text-red-700 border-red-200", barColor: "bg-red-500", icon: XCircle };
-  } else if (percentage >= 15) {
+  } else if (status === "warning") {
     statusBadge = { label: "تنبيه (اقتربت من الحرمان)", color: "bg-amber-50 text-amber-700 border-amber-200", barColor: "bg-amber-500", icon: AlertTriangle };
   }
 
   const StatusIcon = statusBadge.icon;
 
   return (
-    <div className="bg-white rounded-3xl p-5 md:p-6 border border-[#e6dfd5] shadow-xs hover:border-amber-400/80 transition-all text-right">
+    <div className="bg-white rounded-3xl p-5 md:p-6 border border-line shadow-xs hover:border-amber-400/80 transition-all text-right">
       
       {/* رأس البطاقة */}
       <div className="flex items-center justify-between border-b border-gray-100 pb-4 mb-5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-[#faf5ef] rounded-2xl border border-[#e6dfd5] text-gray-800">
+          <div className="p-2.5 bg-cream-page rounded-2xl border border-line text-gray-800">
             <BookOpen className="w-5 h-5" />
           </div>
           <div>
@@ -82,7 +85,7 @@ export default function AbsenceCard({ course, onUpdateHours, onSetExactHours, on
       </div>
 
       {/* قسم تعديل الساعات وعداد الغياب */}
-      <div className="bg-[#fbf8f3] rounded-2xl border border-[#e6dfd5] p-4 flex flex-col sm:flex-row items-center justify-between gap-4 mb-5">
+      <div className="bg-cream-50 rounded-2xl border border-line p-4 flex flex-col sm:flex-row items-center justify-between gap-4 mb-5">
         <div>
           <span className="block text-xs font-bold text-gray-700">ساعات غيابك الحالية:</span>
           <span className="text-[11px] text-gray-400">سجل كل ساعة تغيبت عنها</span>
@@ -117,15 +120,15 @@ export default function AbsenceCard({ course, onUpdateHours, onSetExactHours, on
 
       {/* الملخص الرقمي السفلي */}
       <div className="grid grid-cols-3 gap-2 text-center pt-2">
-        <div className="bg-[#faf5ef]/60 p-2.5 rounded-xl border border-[#e6dfd5]/60">
+        <div className="bg-cream-page/60 p-2.5 rounded-xl border border-line/60">
           <span className="block text-[11px] text-gray-500">إجمالي الساعات</span>
           <span className="text-sm font-extrabold text-gray-800 mt-0.5 block">{totalSemesterHours} ساعة</span>
         </div>
-        <div className="bg-[#faf5ef]/60 p-2.5 rounded-xl border border-[#e6dfd5]/60">
+        <div className="bg-cream-page/60 p-2.5 rounded-xl border border-line/60">
           <span className="block text-[11px] text-gray-500">حد الغياب (25%)</span>
           <span className="text-sm font-extrabold text-amber-900 mt-0.5 block">{maxAllowedAbsenceHours} ساعة</span>
         </div>
-        <div className="bg-[#faf5ef]/60 p-2.5 rounded-xl border border-[#e6dfd5]/60">
+        <div className="bg-cream-page/60 p-2.5 rounded-xl border border-line/60">
           <span className="block text-[11px] text-gray-500">المتبقي للحرمان</span>
           <span className={`text-sm font-extrabold mt-0.5 block ${remainingHours === 0 ? "text-red-600" : "text-emerald-700"}`}>
             {remainingHours} ساعة

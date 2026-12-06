@@ -1,90 +1,65 @@
-/* eslint-disable react-refresh/only-export-components -- curriculum data is shared with course helpers. */
 /* eslint-disable react-hooks/set-state-in-effect -- progress loading intentionally updates request state. */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { courses } from "../data/courses";
 import UpcomingExams from "../Components/dashboard/UpcomingExams";
 import DashboardHero from "../Components/dashboard/DashboardHero";
 import StatsSection from "../Components/dashboard/StatsSection";
 import CoursesSection from "../Components/dashboard/CoursesSection";
 import StudyIdea from "../Components/dashboard/StudyIdea";
 import Curriculum from "../Components/dashboard/Curriculum";
+import ProfileModal from "../Components/dashboard/ProfileModal";
 import Zkr from "../Components/dashboard/Zkr"
-
-const levelNames = {
-  third: "المستوى الثالث",
-  fourth: "المستوى الرابع",
-  fifth: "المستوى الخامس",
-  sixth: "المستوى السادس",
-  seventh: "المستوى السابع",
-  eighth: "المستوى الثامن",
-};
-
-const levelCodes = {
-  third: ["فيز ١٠٣", "ريض ١٠٦", "عال ١١١", "ريض ١٥١"],
-  fourth: ["فيز ١٠٤", "عال ١١٣", "هاب ٢١١", "ريض ٢٤٤", "هال ٣٠٣"],
-  fifth: ["عال ٢١٢", "عال ٢٢٠", "هاب ٣١٢", "هاب ٣١٤"],
-  sixth: ["عال ٢٢٧", "نال ٢٣٠", "هاب ٣٢١", "هاب ٣٣٣", "هاب ٣٨١"],
-  seventh: ["سلم ١٠٧", "هاب ٤٣٤", "هاب ٤٤٤", "هاب ٤٧٧", "هاب ٤٨٢", "هاب ٤٩٦"],
-  eighth: ["سلم ١٠٨", "هاب ٤٥٥", "هاب ٤٦٦", "هاب ٤٩٧", "هاب ٤٧٩"],
-};
-
-export const coursesByLevel = Object.fromEntries(
-  Object.entries(levelCodes).map(([level, codes]) => [
-    level,
-    codes
-      .map((code) => courses.find((course) => course.code === code))
-      .filter(Boolean)
-      .map((course) => ({
-        ...course,
-        telegramUrl: course.telegram || null,
-        prerequisite: course.prerequisite || null,
-      })),
-  ])
-);
-
-export const unassignedCourses = courses
-  .filter((course) => !Object.values(levelCodes).flat().includes(course.code))
-  .map((course) => ({
-    ...course,
-    telegramUrl: course.telegram || null,
-    prerequisite: course.prerequisite || null,
-  }));
-
-const curriculum = [
-  { level: "third", label: "المستوى الثالث", description: "بداية مقررات التخصص الأساسية" },
-  { level: "fourth", label: "المستوى الرابع", description: "مقررات التخصص والعلوم المساندة" },
-  { level: "fifth", label: "المستوى الخامس", description: "مقررات هندسة البرمجيات الأساسية" },
-  { level: "sixth", label: "المستوى السادس", description: "مقررات متقدمة في هندسة البرمجيات" },
-  { level: "seventh", label: "المستوى السابع", description: "مقررات متقدمة ومشروع التخرج" },
-  { level: "eighth", label: "المستوى الثامن", description: "مقررات التخرج والمقررات النهائية" },
-];
-
-const API_BASE = "https://swe-78u0.onrender.com/api";
-
-function getStoredUser() {
-  try {
-    const saved = localStorage.getItem("user");
-    return saved ? JSON.parse(saved) : null;
-  } catch {
-    return null;
-  }
-}
+import { loadAbsenceCourses } from "../utils/absence";
+import { API_BASE, getStoredUser } from "../utils/api";
+import { LEVELS, LEVEL_NAMES } from "../data/plan";
+import { coursesFor, fetchPlan, getCachedPlan, resetPlan, savePlan } from "../utils/plan";
 
 export default function Dashboard() {
   const [progress, setProgress] = useState({});
   const [isProgressLoading, setIsProgressLoading] = useState(true);
   const [progressError, setProgressError] = useState("");
+  const [user, setUser] = useState(getStoredUser);
+  const [plan, setPlan] = useState(() => getCachedPlan(getStoredUser()?.id));
+  const [showProfile, setShowProfile] = useState(false);
 
   const navigate = useNavigate();
-  const user = getStoredUser();
+  const userId = user?.id;
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchPlan(userId)
+      .then((saved) => !cancelled && setPlan(saved))
+      .catch((error) => console.error("Dashboard plan:", error));
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
 
   const currentLevel = user?.term_level || "third";
   const currentCourses = useMemo(
-    () => coursesByLevel[currentLevel] || [],
-    [currentLevel]
+    () => coursesFor(plan.levels, currentLevel),
+    [plan, currentLevel]
   );
-  const currentLevelName = levelNames[currentLevel] || "المستوى الدراسي";
+  // Absence entries are saved by the Absence page in localStorage, keyed by course code.
+  const absencesByCode = useMemo(
+    () =>
+      Object.fromEntries(
+        loadAbsenceCourses({ id: userId }).map((entry) => [entry.code, entry])
+      ),
+    [userId]
+  );
+  const currentLevelName = LEVEL_NAMES[currentLevel] || "المستوى الدراسي";
+
+  const handleSavePlan = async (levels) => setPlan(await savePlan(userId, levels));
+  const handleResetPlan = async () => setPlan(await resetPlan(userId));
+
+  const handleProfileSaved = ({ user: updatedUser, planReset }) => {
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+    setUser(updatedUser);
+    if (planReset || updatedUser.term_level !== user?.term_level) {
+      fetchPlan(updatedUser.id).then(setPlan).catch(() => {});
+    }
+  };
 
   const totalHours = useMemo(
     () => currentCourses.reduce((sum, course) => sum + course.hours, 0),
@@ -197,7 +172,7 @@ export default function Dashboard() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#faf5ef] font-custom px-4 py-6 md:px-8 md:py-10 pb-20"
+      className="min-h-screen bg-cream-page font-custom px-4 py-6 md:px-8 md:py-10 pb-20"
     >
       <div className="max-w-7xl mx-auto">
         <DashboardHero
@@ -206,6 +181,7 @@ export default function Dashboard() {
           completedCourses={completedCourses}
           totalCourses={currentCourses.length}
           onLogout={handleLogout}
+          onEditProfile={() => setShowProfile(true)}
         />
 
         <StatsSection
@@ -221,6 +197,7 @@ export default function Dashboard() {
             <CoursesSection
               courses={currentCourses}
               progress={progress}
+              absences={absencesByCode}
               loading={isProgressLoading}
               error={progressError}
               currentLevelName={currentLevelName}
@@ -238,13 +215,23 @@ export default function Dashboard() {
 
         <div className="mt-8 md:mt-10">
           <Curriculum
-            curriculum={curriculum}
-            coursesByLevel={coursesByLevel}
+            levels={LEVELS}
+            plan={plan}
             currentLevel={currentLevel}
+            onSave={handleSavePlan}
+            onReset={handleResetPlan}
           />
         </div>
         
       </div>
+
+      {showProfile && (
+        <ProfileModal
+          user={user}
+          onClose={() => setShowProfile(false)}
+          onSaved={handleProfileSaved}
+        />
+      )}
     </div>
   );
 }

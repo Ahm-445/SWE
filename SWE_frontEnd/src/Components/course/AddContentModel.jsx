@@ -13,14 +13,14 @@ export default function AddContentModel({
     {showAddContent && (
         <div
           dir="rtl"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/40 p-4 text-right backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 text-right backdrop-blur-sm"
         >
-          <div className="w-full max-w-xl rounded-3xl border border-[#e8dfd4] bg-white shadow-2xl">
+          <div className="w-full max-w-xl rounded-3xl border border-line-2 bg-white shadow-2xl">
 
-            <div className="flex items-center justify-between border-b border-[#e8dfd4] p-5">
+            <div className="flex items-center justify-between border-b border-line-2 p-5">
 
               <div>
-                <h2 className="text-xl font-black text-[#172033]">
+                <h2 className="text-xl font-black text-ink">
                   إضافة{" "}
                   {newContent.type ===
                   "lecture"
@@ -38,7 +38,7 @@ export default function AddContentModel({
                 onClick={() =>
                   setShowAddContent(false)
                 }
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#faf7f2] text-gray-500 transition hover:bg-[#fff1d6]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream-page-alt text-gray-500 transition hover:bg-brand-tint"
               >
                 ×
               </button>
@@ -49,7 +49,7 @@ export default function AddContentModel({
               {/* Type */}
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-[#172033]">
+                <label className="mb-2 block text-sm font-bold text-ink">
                   نوع المحتوى
                 </label>
 
@@ -70,8 +70,8 @@ export default function AddContentModel({
                     className={`rounded-xl border p-3 font-bold ${
                       newContent.type ===
                       "chapter"
-                        ? "border-[#f28c28] bg-[#fff1d6] text-[#172033]"
-                        : "border-[#e8dfd4] bg-white text-gray-500"
+                        ? "border-brand bg-brand-tint text-ink"
+                        : "border-line-2 bg-white text-gray-500"
                     }`}
                   >
                     📚 فصل
@@ -90,8 +90,8 @@ export default function AddContentModel({
                     className={`rounded-xl border p-3 font-bold ${
                       newContent.type ===
                       "lecture"
-                        ? "border-[#f28c28] bg-[#fff1d6] text-[#172033]"
-                        : "border-[#e8dfd4] bg-white text-gray-500"
+                        ? "border-brand bg-brand-tint text-ink"
+                        : "border-line-2 bg-white text-gray-500"
                     }`}
                   >
                     📖 محاضرة
@@ -103,7 +103,7 @@ export default function AddContentModel({
               {/* Title */}
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-[#172033]">
+                <label className="mb-2 block text-sm font-bold text-ink">
                   عنوان{" "}
                   {newContent.type ===
                   "lecture"
@@ -129,14 +129,14 @@ export default function AddContentModel({
                       ? "مثال: المحاضرة الأولى"
                       : "مثال: الفصل الأول"
                   }
-                  className="w-full rounded-xl border border-[#e8dfd4] bg-[#faf7f2] px-4 py-3 text-right outline-none transition focus:border-[#f28c28]"
+                  className="w-full rounded-xl border border-line-2 bg-cream-page-alt px-4 py-3 text-right outline-none transition focus:border-brand"
                 />
               </div>
 
               {/* Description */}
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-[#172033]">
+                <label className="mb-2 block text-sm font-bold text-ink">
                   الوصف
                 </label>
 
@@ -155,7 +155,7 @@ export default function AddContentModel({
                   }
                   rows={4}
                   placeholder="اكتب وصفًا مختصرًا للمحتوى..."
-                  className="w-full resize-none rounded-xl border border-[#e8dfd4] bg-[#faf7f2] px-4 py-3 text-right outline-none transition focus:border-[#f28c28]"
+                  className="w-full resize-none rounded-xl border border-line-2 bg-cream-page-alt px-4 py-3 text-right outline-none transition focus:border-brand"
                 />
               </div>
 
@@ -165,7 +165,7 @@ export default function AddContentModel({
                 "lecture" && (
                 <div>
 
-                  <label className="mb-2 block text-sm font-bold text-[#172033]">
+                  <label className="mb-2 block text-sm font-bold text-ink">
                     الفصل
                   </label>
 
@@ -188,7 +188,7 @@ export default function AddContentModel({
                         })
                       )
                     }
-                    className="w-full rounded-xl border border-[#e8dfd4] bg-[#faf7f2] px-4 py-3 text-right outline-none focus:border-[#f28c28]"
+                    className="w-full rounded-xl border border-line-2 bg-cream-page-alt px-4 py-3 text-right outline-none focus:border-brand"
                   >
                     <option value="">
                       اختر الفصل
@@ -221,7 +221,7 @@ export default function AddContentModel({
                   onClick={() =>
                     setShowAddContent(false)
                   }
-                  className="flex-1 rounded-xl bg-[#f3eee8] px-5 py-3 font-bold text-[#172033]"
+                  className="flex-1 rounded-xl bg-cream-200 px-5 py-3 font-bold text-ink"
                 >
                   إلغاء
                 </button>
@@ -233,7 +233,7 @@ export default function AddContentModel({
                     !newContent.title.trim()
                   }
                   onClick={addContent}
-                  className="flex-1 rounded-xl bg-[#f28c28] px-5 py-3 font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-brand px-5 py-3 font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {savingContent
                     ? "جاري الحفظ..."

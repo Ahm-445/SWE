@@ -8,7 +8,7 @@ const randomZkr = categoryAzkar[Math.floor(Math.random() * categoryAzkar.length)
 
 export default function Zkr() {
   return (
-    <div className="bg-white rounded-[2rem] shadow-sm p-6 text-gray-800 relative overflow-hidden border border-[#e6dfd5]">
+    <div className="bg-white rounded-[2rem] shadow-sm p-6 text-gray-800 relative overflow-hidden border border-line">
       <div className="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-amber-100/50 blur-3xl"></div>
       <div className="relative">
 

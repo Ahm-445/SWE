@@ -13,7 +13,8 @@ const sequelize = new Sequelize(process.env.DATABASE_URL, {
   dialect: 'postgres',
   dialectModule: pg,
   dialectOptions: {
-    ssl: {
+    // Set DB_SSL=false in .env to use a local Postgres without SSL.
+    ssl: process.env.DB_SSL === 'false' ? false : {
       require: true,
       rejectUnauthorized: false
     },

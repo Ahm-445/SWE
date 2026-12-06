@@ -4,6 +4,7 @@ import {
   Search, Clock, BookOpen, RotateCcw 
 } from "lucide-react";
 import AbsenceCard from "../Components/absence/AbsenceCard";
+import { absenceStorageKey } from "../utils/absence";
 
 
 const COURSES_DATA = [ { code: "فيز ١٠٣", lecture: 3, lab: 2, tutorial: 0 }, { code: "ريض ١٠٦", lecture: 3, lab: 0, tutorial: 2 }, { code: "عال ١١١", lecture: 3, lab: 2, tutorial: 1 }, { code: "ريض ١٥١", lecture: 3, lab: 0, tutorial: 2 }, { code: "فيز ١٠٤", lecture: 3, lab: 2, tutorial: 0 }, { code: "عال ١١٣", lecture: 3, lab: 2, tutorial: 1 }, { code: "هاب ٢١١", lecture: 3, lab: 0, tutorial: 1 }, { code: "ريض ٢٤٤", lecture: 3, lab: 0, tutorial: 2 }, { code: "هال ٣٠٣", lecture: 3, lab: 0, tutorial: 1 }, { code: "عال ٢١٢", lecture: 3, lab: 0, tutorial: 1 }, { code: "عال ٢٢٠", lecture: 2, lab: 2, tutorial: 1 }, { code: "هاب ٣١٢", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٣١٤", lecture: 3, lab: 0, tutorial: 1 }, { code: "عال ٢٢٧", lecture: 3, lab: 0, tutorial: 1 }, { code: "نال ٢٣٠", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٣٢١", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٣٣٣", lecture: 2, lab: 0, tutorial: 1 }, { code: "هاب ٣٨١", lecture: 3, lab: 0, tutorial: 1 }, { code: "سلم ١٠٧", lecture: 2, lab: 0, tutorial: 0 }, { code: "هاب ٤٣٤", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٤٨٢", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٤٤٤", lecture: 0, lab: 4, tutorial: 0 }, { code: "هاب ٤٧٧", lecture: 2, lab: 0, tutorial: 0 }, { code: "سلم ١٠٨", lecture: 2, lab: 0, tutorial: 0 }, { code: "هاب ٤٥٥", lecture: 2, lab: 0, tutorial: 1 }, { code: "هاب ٤٦٦", lecture: 3, lab: 0, tutorial: 1 }, { code: "قرأ ١٠٠", lecture: 2, lab: 0, tutorial: 0 }, { code: "سلم ١٠٢", lecture: 2, lab: 0, tutorial: 0 }, { code: "سلم ١٠٣", lecture: 2, lab: 0, tutorial: 0 }, { code: "سلم ١٠٥", lecture: 2, lab: 0, tutorial: 0 }, { code: "سلم ١٠٦", lecture: 2, lab: 0, tutorial: 0 }, { code: "بحث ١٢٢", lecture: 2, lab: 0, tutorial: 2 }, { code: "ريض ٢٠٣", lecture: 3, lab: 0, tutorial: 2 }, { code: "ريض ٢٥٤", lecture: 3, lab: 0, tutorial: 2 }, { code: "كيح ١٠١", lecture: 3, lab: 2, tutorial: 0 }, { code: "حدق ١٤٠", lecture: 2, lab: 2, tutorial: 0 }, { code: "جاف ٢٠١", lecture: 2, lab: 2, tutorial: 0 }, { code: "فيز ٢٠١", lecture: 2, lab: 0, tutorial: 2 }, { code: "عال ٢١٥", lecture: 2, lab: 2, tutorial: 0 }, { code: "عال ٣١١", lecture: 3, lab: 0, tutorial: 1 }, { code: "هال ٣١٦", lecture: 3, lab: 0, tutorial: 1 }, { code: "هال ٣١٨", lecture: 3, lab: 2, tutorial: 1 }, { code: "عال ٣٦١", lecture: 3, lab: 0, tutorial: 1 }, { code: "نال ٣٨٥", lecture: 2, lab: 0, tutorial: 2 }, { code: "هال ٤٤٥", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٤٨١", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٤٨٣", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٤٨٥", lecture: 3, lab: 0, tutorial: 1 }, { code: "نال ٤٨٥", lecture: 2, lab: 2, tutorial: 0 }, { code: "هاب ٤٨٦", lecture: 3, lab: 0, tutorial: 1 }, { code: "هاب ٤٨٨", lecture: 3, lab: 0, tutorial: 1 }, ];
@@ -19,9 +20,7 @@ export default function Absence() {
     }
   })();
 
-  const storageKey = user?.id
-    ? `swe_absence_courses_${user.id}`
-    : "swe_absence_courses_guest";
+  const storageKey = absenceStorageKey(user);
 
   const [selectedCourses, setSelectedCourses] = useState(() => {
     const saved = localStorage.getItem(storageKey);
@@ -113,7 +112,7 @@ export default function Absence() {
   };
 
   return (
-    <div dir="rtl" className="w-full min-h-screen bg-[#faf5ef] font-custom p-4 md:p-8 pb-48">
+    <div dir="rtl" className="w-full min-h-screen bg-cream-page font-custom p-4 md:p-8 pb-48">
       <div className="max-w-3xl mx-auto">
         
         {/* الترويسة */}
@@ -128,23 +127,23 @@ export default function Absence() {
         </div>
 
         {/* حقل البحث وإضافة المقررات */}
-        <div className="bg-white rounded-3xl shadow-sm border border-[#e6dfd5] p-4 md:p-6 mb-8">
+        <div className="bg-white rounded-3xl shadow-sm border border-line p-4 md:p-6 mb-8">
           <div className="relative" ref={searchRef}>
             <div className="relative">
-              <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} onFocus={() => suggestions.length > 0 && setShowDropdown(true)} placeholder="ابحث برمز المقرر لإضافته (مثال: هاب ٣٢١ أو عال ١١١)..." className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm font-medium"/>
+              <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} onFocus={() => suggestions.length > 0 && setShowDropdown(true)} placeholder="ابحث برمز المقرر لإضافته (مثال: هاب ٣٢١ أو عال ١١١)..." className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm font-medium"/>
               <Search className="w-5 h-5 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
             </div>
 
             {/* القائمة المنسدلة */}
             {showDropdown && suggestions.length > 0 && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border border-[#e6dfd5] shadow-xl overflow-hidden z-50 max-h-60 overflow-y-auto">
+              <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border border-line shadow-xl overflow-hidden z-50 max-h-60 overflow-y-auto">
                 {suggestions.map((item, idx) => {
                   const weekly = item.lecture + item.lab + item.tutorial;
                   return (
                     <div key={idx} onClick={() => addCourse(item)} className="p-3.5 hover:bg-amber-50/70 cursor-pointer flex items-center justify-between border-b border-gray-50 last:border-none transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="p-2 bg-[#faf5ef] rounded-xl text-amber-800 border border-[#e6dfd5]">
+                        <div className="p-2 bg-cream-page rounded-xl text-amber-800 border border-line">
                           <BookOpen className="w-4 h-4" />
                         </div>
                         <div>
@@ -180,7 +179,7 @@ export default function Absence() {
         {/* قائمة بطاقات المقررات */}
         <div className="space-y-5">
           {selectedCourses.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-3xl border border-[#e6dfd5] text-gray-400">
+            <div className="text-center py-16 bg-white rounded-3xl border border-line text-gray-400">
               <Clock className="w-12 h-12 mx-auto text-gray-300 mb-3" />
               لم تقم بإضافة أي مقرر بعد. ابحث عن مقرراتك في الأعلى لمتابعة غيابك.
             </div>

@@ -4,7 +4,7 @@ import RatingBar from "./RatingBar";
 export default function EvaluationResults({ details, onAddReview }) {
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-3xl border border-[#e6dfd5] p-6 md:p-8 shadow-sm">
+      <div className="bg-white rounded-3xl border border-line p-6 md:p-8 shadow-sm">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-6 border-b border-gray-100">
           <div className="text-center sm:text-right">
             <h2 className="text-2xl font-black text-gray-800">
@@ -56,7 +56,7 @@ export default function EvaluationResults({ details, onAddReview }) {
               {details.stats.topTags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="text-xs px-3 py-1.5 bg-[#fbf8f3] border border-[#e6dfd5] text-gray-700 font-semibold rounded-xl"
+                  className="text-xs px-3 py-1.5 bg-cream-50 border border-line text-gray-700 font-semibold rounded-xl"
                 >
                   {tag}
                 </span>
@@ -80,14 +80,14 @@ export default function EvaluationResults({ details, onAddReview }) {
         </h3>
 
         {details.reviews.length === 0 ? (
-          <div className="text-center py-10 bg-white rounded-3xl border border-[#e6dfd5] text-gray-400">
+          <div className="text-center py-10 bg-white rounded-3xl border border-line text-gray-400">
             كن أول من يضيف تقييماً وتجربة!
           </div>
         ) : (
           details.reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white rounded-2xl p-5 border border-[#e6dfd5] shadow-sm space-y-3"
+              className="bg-white rounded-2xl p-5 border border-line shadow-sm space-y-3"
             >
               <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                 <div className="flex items-center gap-2">
@@ -114,7 +114,7 @@ export default function EvaluationResults({ details, onAddReview }) {
                   {rev.tags.map((t, i) => (
                     <span
                       key={i}
-                      className="text-[11px] bg-[#fbf8f3] text-gray-600 px-2 py-0.5 rounded-lg border border-[#e6dfd5]"
+                      className="text-[11px] bg-cream-50 text-gray-600 px-2 py-0.5 rounded-lg border border-line"
                     >
                       {t}
                     </span>

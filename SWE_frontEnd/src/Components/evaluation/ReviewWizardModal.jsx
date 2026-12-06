@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Loader2, X } from "lucide-react";
+import { API_BASE as API_ROOT } from "../../utils/api";
 
 const AVAILABLE_TAGS = [
   {
@@ -29,7 +30,7 @@ const AVAILABLE_TAGS = [
 ];
 
 const GRADES = ["أ+", "أ", "ب+", "ب", "ج+", "ج", "د+", "د", "هـ", "حذفت المادة"];
-const API_BASE = "https://swe-78u0.onrender.com/api/evaluations";
+const API_BASE = `${API_ROOT}/evaluations`;
 
 export default function ReviewWizardModal({
   target,
@@ -92,8 +93,8 @@ export default function ReviewWizardModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#e6dfd5] shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
-        <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-[#fbf8f3]">
+      <div className="bg-white rounded-3xl border border-line shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-cream-50">
           <div>
             <h3 className="font-extrabold text-gray-800 text-base">
               إضافة تقييم لـ {target?.name || targetName}
@@ -131,7 +132,7 @@ export default function ReviewWizardModal({
               ].map((item) => (
                 <div
                   key={item.key}
-                  className="bg-[#faf5ef] p-3.5 rounded-2xl border border-[#e6dfd5]"
+                  className="bg-cream-page p-3.5 rounded-2xl border border-line"
                 >
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-xs font-bold text-gray-700">
@@ -194,7 +195,7 @@ export default function ReviewWizardModal({
                           className={`text-xs px-3 py-1.5 rounded-xl border transition-all ${
                             isSelected
                               ? "bg-gray-900 text-white border-gray-900"
-                              : "bg-[#fbf8f3] text-gray-700 border-[#e6dfd5] hover:border-amber-400"
+                              : "bg-cream-50 text-gray-700 border-line hover:border-amber-400"
                           }`}
                         >
                           {t}
@@ -220,7 +221,7 @@ export default function ReviewWizardModal({
                   maxLength={500}
                   rows={4}
                   placeholder="اكتب تفاصيل تجربتك ونصيحتك للطلاب..."
-                  className="w-full p-3 text-sm rounded-2xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:outline-none bg-[#fdfaf7]"
+                  className="w-full p-3 text-sm rounded-2xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:outline-none bg-cream-100"
                 />
 
                 <span className="text-[10px] text-gray-400 block text-left">
@@ -238,7 +239,7 @@ export default function ReviewWizardModal({
                     value={subjectName}
                     onChange={(e) => setSubjectName(e.target.value)}
                     placeholder="مثال: SWE 312"
-                    className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:outline-none bg-[#fdfaf7]"
+                    className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:outline-none bg-cream-100"
                   />
                 </div>
 
@@ -250,7 +251,7 @@ export default function ReviewWizardModal({
                   <select
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
-                    className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:outline-none bg-[#fdfaf7]"
+                    className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:outline-none bg-cream-100"
                   >
                     <option value="">اختر القريد</option>
                     {GRADES.map((g) => (
@@ -265,7 +266,7 @@ export default function ReviewWizardModal({
           )}
         </div>
 
-        <div className="p-4 border-t border-gray-100 flex items-center justify-between bg-[#fbf8f3]">
+        <div className="p-4 border-t border-gray-100 flex items-center justify-between bg-cream-50">
           {step > 1 ? (
             <button
               onClick={() => setStep(step - 1)}

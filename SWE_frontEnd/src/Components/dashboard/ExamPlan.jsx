@@ -2,7 +2,7 @@ import { Target } from "lucide-react";
 
 export default function ExamPlan() {
   return (
-    <div className="bg-white rounded-[2rem] border border-[#e6dfd5] shadow-sm p-6">
+    <div className="bg-white rounded-[2rem] border border-line shadow-sm p-6">
       <div className="flex items-center gap-3 mb-5">
         <div className="w-11 h-11 rounded-2xl bg-orange-100 flex items-center justify-center">
           <Target className="w-5 h-5 text-orange-600" />
@@ -16,7 +16,7 @@ export default function ExamPlan() {
         </div>
       </div>
 
-      <div className="rounded-2xl bg-[#fbf8f3] border border-[#e6dfd5] p-5">
+      <div className="rounded-2xl bg-cream-50 border border-line p-5">
         <div className="flex items-center justify-between">
           <div>
             <p className="font-extrabold text-gray-800">

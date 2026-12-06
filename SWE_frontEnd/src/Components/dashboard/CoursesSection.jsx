@@ -4,14 +4,15 @@ import CourseCard from "./CourseCard";
 export default function CoursesSection({
   courses,
   progress,
+  absences = {},
   loading,
   error,
   currentLevelName,
   onOpenCourse,
 }) {
   return (
-    <section className="bg-white rounded-[2rem] border border-[#e6dfd5] shadow-sm overflow-hidden mb-6">
-      <div className="p-6 md:p-7 border-b border-[#eee7de]">
+    <section className="bg-white rounded-[2rem] border border-line shadow-sm overflow-hidden mb-6">
+      <div className="p-6 md:p-7 border-b border-line-soft">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
@@ -28,7 +29,7 @@ export default function CoursesSection({
             </div>
           </div>
 
-          <span className="w-fit px-4 py-2 rounded-xl bg-[#fbf8f3] border border-[#e6dfd5] text-sm font-bold text-gray-600">
+          <span className="w-fit px-4 py-2 rounded-xl bg-cream-50 border border-line text-sm font-bold text-gray-600">
             {courses.length} مقررات
           </span>
         </div>
@@ -41,7 +42,7 @@ export default function CoursesSection({
       )}
 
       {loading && (
-        <div className="mx-4 md:mx-6 mt-4 rounded-2xl bg-[#fbf8f3] border border-[#e6dfd5] p-4 text-sm font-bold text-gray-500">
+        <div className="mx-4 md:mx-6 mt-4 rounded-2xl bg-cream-50 border border-line p-4 text-sm font-bold text-gray-500">
           جاري تحديث تقدم المواد...
         </div>
       )}
@@ -52,6 +53,7 @@ export default function CoursesSection({
             key={course.id}
             course={course}
             progress={progress[course.id] || 0}
+            absence={absences[course.code]}
             onOpen={() => onOpenCourse(course.id)}
           />
         ))}

@@ -1,6 +1,7 @@
 import { LogIn, UserRoundArrowLeft,} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from 'react-router-dom';
+import { API_BASE as API_ROOT } from "../utils/api";
 
 export default function Student() {
     const [tab, setTab] = useState("Login");
@@ -18,7 +19,7 @@ export default function Student() {
     const [resetEmail, setResetEmail] = useState("");
     const [resetData, setResetData] = useState({ code: "", password: "", confirmPassword: "" });
 
-    const API_BASE = "https://swe-78u0.onrender.com/api/auth";
+    const API_BASE = `${API_ROOT}/auth`;
 
     const showPopup = (message, type="error") => {
       setPopup({
@@ -352,7 +353,7 @@ export default function Student() {
   };
 
   return (
-    <div dir="rtl" className="w-full min-h-screen bg-[#faf5ef] font-custom p-4 md:p-8 pb-36 flex flex-col">
+    <div dir="rtl" className="w-full min-h-screen bg-cream-page font-custom p-4 md:p-8 pb-36 flex flex-col">
       <div className="max-w-4xl mx-auto w-full flex-1 mb-16">
           {popup.show && (
             <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 animate-bounce">
@@ -398,8 +399,8 @@ export default function Student() {
         </div>
 
         {/* صندوق البحث */}
-        <div className="bg-white rounded-3xl shadow-sm border border-[#e6dfd5] p-5 md:p-7 mb-8">
-          {tab !== "OTP" && tab !== "ForgotPassword" && tab !== "ResetOTP" && <div className="flex bg-[#fbf8f3] p-1.5 rounded-2xl border border-[#e6dfd5] max-w-sm mx-auto mb-6">
+        <div className="bg-white rounded-3xl shadow-sm border border-line p-5 md:p-7 mb-8">
+          {tab !== "OTP" && tab !== "ForgotPassword" && tab !== "ResetOTP" && <div className="flex bg-cream-50 p-1.5 rounded-2xl border border-line max-w-sm mx-auto mb-6">
             <button
               onClick={() => { setTab("Login");}}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold text-sm transition-all ${
@@ -426,14 +427,14 @@ export default function Student() {
                 value={loginData.email}
                 onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
                 placeholder="400000000@student.ksu.edu.sa"
-                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm"
+                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm"
               />
               <input
                 type="password"
                 value={loginData.password}
                 onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
                 placeholder="كلمة المرور"
-                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm mt-4"
+                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm mt-4"
               />
               <button
                 type="submit"
@@ -451,7 +452,7 @@ export default function Student() {
             <form onSubmit={handleForgotPassword} className="max-w-sm mx-auto text-center">
               <h2 className="text-xl font-extrabold text-gray-800">استعادة كلمة المرور</h2>
               <p className="text-sm text-gray-500 mt-2 mb-5">أدخل بريدك الجامعي وسنرسل رمز تحقق لإعادة تعيين كلمة المرور.</p>
-              <input type="email" dir="ltr" autoFocus value={resetEmail} onChange={(e) => setResetEmail(e.target.value)} placeholder="400000000@student.ksu.edu.sa" className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm" />
+              <input type="email" dir="ltr" autoFocus value={resetEmail} onChange={(e) => setResetEmail(e.target.value)} placeholder="400000000@student.ksu.edu.sa" className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm" />
               <button type="submit" disabled={isLoading} className="w-full bg-amber-500 disabled:bg-amber-300 text-white font-bold py-3.5 rounded-2xl hover:bg-amber-600 transition-colors mt-4">
                 {isLoading ? "جارٍ إرسال الرمز..." : "إرسال رمز التحقق"}
               </button>
@@ -466,7 +467,7 @@ export default function Student() {
                 value={signupData.name}
                 onChange={(e) => setSignupData({ ...signupData, name: e.target.value })}
                 placeholder="الاسم الكامل"
-                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm"
+                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm"
               />
               <input
                 type="email"
@@ -474,13 +475,13 @@ export default function Student() {
                 dir="ltr"
                 onChange={(e) => setSignupData({ ...signupData, email: e.target.value })}
                 placeholder="400000000@student.ksu.edu.sa"
-                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm mt-4"
+                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm mt-4"
               />
 
               <select
                 value={signupData.term_level}
                 onChange={(e) => setSignupData({ ...signupData, term_level: e.target.value })}
-                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm mt-4"
+                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm mt-4"
               >
                 <option value="third">المستوى الثالث</option>
                 <option value="fourth">المستوى الرابع</option>
@@ -495,7 +496,7 @@ export default function Student() {
                 value={signupData.password}
                 onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
                 placeholder="كلمة المرور"
-                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm mt-4"
+                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm mt-4"
               />
 
               <input
@@ -503,7 +504,7 @@ export default function Student() {
                 value={signupData.confirmPassword}
                 onChange={(e) => setSignupData({ ...signupData, confirmPassword: e.target.value })}
                 placeholder="تأكيد كلمة المرور"
-                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm mt-4"
+                className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm mt-4"
               />
 
               <button
@@ -530,7 +531,7 @@ export default function Student() {
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="000000"
-                className="w-full text-center tracking-[0.55em] px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-xl"
+                className="w-full text-center tracking-[0.55em] px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-xl"
               />
               <button type="submit" disabled={isLoading || otpCode.length !== 6} className="w-full bg-amber-500 disabled:bg-amber-300 text-white font-bold py-3.5 rounded-2xl hover:bg-amber-600 transition-colors mt-4">
                 {isLoading ? "جارٍ التحقق..." : "تأكيد الرمز"}
@@ -549,9 +550,9 @@ export default function Student() {
             <form onSubmit={handleResetPassword} className="max-w-sm mx-auto text-center">
               <h2 className="text-xl font-extrabold text-gray-800">تعيين كلمة مرور جديدة</h2>
               <p className="text-sm text-gray-500 mt-2 mb-5">أدخل رمز البريد ثم كلمة المرور الجديدة.</p>
-              <input type="text" inputMode="numeric" dir="ltr" maxLength="6" autoFocus value={resetData.code} onChange={(e) => setResetData({ ...resetData, code: e.target.value.replace(/\D/g, "").slice(0, 6) })} placeholder="000000" className="w-full text-center tracking-[0.55em] px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-xl" />
-              <input type="password" value={resetData.password} onChange={(e) => setResetData({ ...resetData, password: e.target.value })} placeholder="كلمة المرور الجديدة" className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm mt-4" />
-              <input type="password" value={resetData.confirmPassword} onChange={(e) => setResetData({ ...resetData, confirmPassword: e.target.value })} placeholder="تأكيد كلمة المرور الجديدة" className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm mt-4" />
+              <input type="text" inputMode="numeric" dir="ltr" maxLength="6" autoFocus value={resetData.code} onChange={(e) => setResetData({ ...resetData, code: e.target.value.replace(/\D/g, "").slice(0, 6) })} placeholder="000000" className="w-full text-center tracking-[0.55em] px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-xl" />
+              <input type="password" value={resetData.password} onChange={(e) => setResetData({ ...resetData, password: e.target.value })} placeholder="كلمة المرور الجديدة" className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm mt-4" />
+              <input type="password" value={resetData.confirmPassword} onChange={(e) => setResetData({ ...resetData, confirmPassword: e.target.value })} placeholder="تأكيد كلمة المرور الجديدة" className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm mt-4" />
               <button type="submit" disabled={isLoading || resetData.code.length !== 6} className="w-full bg-amber-500 disabled:bg-amber-300 text-white font-bold py-3.5 rounded-2xl hover:bg-amber-600 transition-colors mt-4">
                 {isLoading ? "جارٍ تغيير كلمة المرور..." : "تغيير كلمة المرور"}
               </button>

@@ -1,8 +1,9 @@
 /* eslint-disable react-hooks/set-state-in-effect -- search state is intentionally synchronized with query changes. */
 import { useState, useEffect, useRef } from "react";
 import { Search, User, Mail, MapPin, Building2 } from "lucide-react";
+import { API_BASE as API_ROOT } from "../utils/api";
 
-const API_BASE = "https://swe-78u0.onrender.com/api/contacts"; 
+const API_BASE = `${API_ROOT}/contacts`; 
 
 export default function Contacts() {
   const [query, setQuery] = useState("");
@@ -40,7 +41,7 @@ export default function Contacts() {
   }, [query]);
 
   return (
-    <div dir="rtl" className="w-full min-h-screen bg-[#faf5ef] font-custom p-4 md:p-8">
+    <div dir="rtl" className="w-full min-h-screen bg-cream-page font-custom p-4 md:p-8">
       <div className="max-w-3xl mx-auto">
         
         <div className="text-center mb-8">
@@ -49,21 +50,21 @@ export default function Contacts() {
         </div>
 
         {/* صندوق البحث */}
-        <div className="bg-white rounded-3xl shadow-sm border border-[#e6dfd5] p-5 md:p-7 mb-8 relative" ref={dropdownRef}>
+        <div className="bg-white rounded-3xl shadow-sm border border-line p-5 md:p-7 mb-8 relative" ref={dropdownRef}>
           <div className="relative">
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ابحث باسم الدكتور..."
-              className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-[#fdfaf7] text-gray-800 text-sm"
+              className="w-full px-4 py-3.5 pr-11 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-cream-100 text-gray-800 text-sm"
             />
             <Search className="w-5 h-5 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
           </div>
 
           {/* القائمة المنسدلة */}
           {suggestions.length > 0 && (
-            <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-[#e6dfd5] shadow-xl overflow-hidden z-50 max-h-60 overflow-y-auto">
+            <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-line shadow-xl overflow-hidden z-50 max-h-60 overflow-y-auto">
               {suggestions.map((doc) => (
                 <div
                   key={doc.id}
@@ -74,7 +75,7 @@ export default function Contacts() {
                   }}
                   className="p-4 hover:bg-amber-50/70 cursor-pointer border-b border-gray-50 last:border-none flex items-center gap-3 transition-colors"
                 >
-                  <div className="p-2 bg-[#faf5ef] rounded-xl text-amber-800 border border-[#e6dfd5]">
+                  <div className="p-2 bg-cream-page rounded-xl text-amber-800 border border-line">
                     <User className="w-4 h-4" />
                   </div>
                   <div>
@@ -89,7 +90,7 @@ export default function Contacts() {
 
         {/* بطاقة عرض البيانات */}
         {selectedDoctor && (
-          <div className="bg-white rounded-3xl p-6 border border-[#e6dfd5] shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <div className="bg-white rounded-3xl p-6 border border-line shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="flex items-center justify-between mb-6 border-b border-gray-100 pb-4">
               <h2 className="text-2xl font-black text-gray-800">{selectedDoctor.name}</h2>
             </div>
@@ -97,7 +98,7 @@ export default function Contacts() {
             <div className="space-y-4">
               
               {/* القسم / الكلية */}
-              <div className="flex items-center gap-4 bg-[#fbf8f3] p-4 rounded-2xl border border-[#e6dfd5]">
+              <div className="flex items-center gap-4 bg-cream-50 p-4 rounded-2xl border border-line">
                 <div className="p-2.5 bg-white rounded-xl shadow-sm text-gray-600">
                   <Building2 className="w-5 h-5" />
                 </div>
@@ -110,7 +111,7 @@ export default function Contacts() {
               </div>
 
               {/* البريد الإلكتروني */}
-              <div className="flex items-center gap-4 bg-[#fbf8f3] p-4 rounded-2xl border border-[#e6dfd5]">
+              <div className="flex items-center gap-4 bg-cream-50 p-4 rounded-2xl border border-line">
                 <div className="p-2.5 bg-white rounded-xl shadow-sm text-gray-600">
                   <Mail className="w-5 h-5" />
                 </div>
@@ -123,7 +124,7 @@ export default function Contacts() {
               </div>
 
               {/* المكتب */}
-              <div className="flex items-center gap-4 bg-[#fbf8f3] p-4 rounded-2xl border border-[#e6dfd5]">
+              <div className="flex items-center gap-4 bg-cream-50 p-4 rounded-2xl border border-line">
                 <div className="p-2.5 bg-white rounded-xl shadow-sm text-gray-600">
                   <MapPin className="w-5 h-5" />
                 </div>

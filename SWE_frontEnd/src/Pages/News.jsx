@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE as API_ROOT } from "../utils/api";
 
 
 export default function News(){
@@ -8,7 +9,7 @@ export default function News(){
     useEffect(() => {
     const fetchNews = async () => {
       try {
-        const response = await fetch("https://swe-78u0.onrender.com/api/tel/cards");        
+        const response = await fetch(`${API_ROOT}/tel/cards`);        
         const data = await response.json();
         if (data.success) {
           setCards(data.cards);
@@ -25,7 +26,7 @@ export default function News(){
 
 
     return(
-        <div dir="rtl" className="text-center font-custom flex flex-col items-center justify-center bg-[#faf5ef] relative h-screen" >
+        <div dir="rtl" className="text-center font-custom flex flex-col items-center justify-center bg-cream-page relative h-screen" >
             <div className="mb-20 w-full flex flex-col items-center">
                 <div className="p-1 gap-5 align-middle flex flex-col max-h-150 overflow-y-auto">
                     {loading ? (
@@ -46,7 +47,7 @@ export default function News(){
                 </div>
             </div>
 
-            <footer className="absolute bottom-0 left-0 w-full h-[80px] bg-[url('/back.png')] bg-repeat-x bg-[length:auto_100%] border-t border-[#E6DFD5] z-10"></footer>
+            <footer className="absolute bottom-0 left-0 w-full h-[80px] bg-[url('/back.png')] dark:bg-[url('/back-dark.png')] bg-repeat-x bg-[length:auto_100%] border-t border-line z-10"></footer>
             
         </div>
     );
@@ -63,7 +64,7 @@ function Card({title, text, img, date}){
     : "";
 
     return (
-    <div className="group relative p-4 lg:w-xl w-90 min-h-32 bg-white rounded-xl shadow-lg border border-[#E6DFD5] text-right flex flex-col justify-between transition-all duration-300 ease-in-out hover:shadow-2xl hover:border-blue-300 hover:scale-[1.01] overflow-hidden">
+    <div className="group relative p-4 lg:w-xl w-90 min-h-32 bg-white rounded-xl shadow-lg border border-line text-right flex flex-col justify-between transition-all duration-300 ease-in-out hover:shadow-2xl hover:border-blue-300 hover:scale-[1.01] overflow-hidden">
       
       {/* Upper Content Area */}
       <div className="flex gap-4 items-start">

@@ -1,4 +1,4 @@
-import { coursesByLevel } from "../../Pages/Dashboard";
+import { getCourse } from "../../utils/plan";
 
 export function getCurrentUser() {
   try {
@@ -60,18 +60,6 @@ export function formatDate(dateString) {
 }
 
 export function getCourseFromCatalog(courseId) {
-  for (const level of Object.keys(coursesByLevel || {})) {
-    const courses = coursesByLevel[level] || [];
-
-    const found = courses.find(
-      (course) =>
-        String(course.id) === String(courseId)
-    );
-
-    if (found) return found;
-  }
-
-  return null;
+  // Search the full catalogue so electives added to a student's plan open too.
+  return getCourse(String(courseId));
 }
-
-

@@ -86,10 +86,10 @@ export default function GPACalculator() {
       : "0.00";
 
   return (
-    <div dir="rtl" className="overflow-y-auto min-h-screen bg-[#faf5ef] font-custom p-4 md:p-8 pb-20 md:pb-24">      
-        <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-[#e6dfd5] p-6 md:p-8 mb-12">        
+    <div dir="rtl" className="overflow-y-auto min-h-screen bg-cream-page font-custom p-4 md:p-8 pb-20 md:pb-24">      
+        <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-line p-6 md:p-8 mb-12">        
         {/* العناوين */}
-        <div className="flex items-center justify-between border-b border-[#e6dfd5] pb-4 mb-6">
+        <div className="flex items-center justify-between border-b border-line pb-4 mb-6">
           <div>
             <h1 className="text-xl md:text-2xl font-bold text-gray-800">
               حاسبة المعدل التراكمي — جامعة الملك سعود
@@ -116,7 +116,7 @@ export default function GPACalculator() {
         )}
 
         {/* قسم البيانات السابقة */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 bg-[#fbf8f3] p-5 rounded-2xl border border-[#e6dfd5]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 bg-cream-50 p-5 rounded-2xl border border-line">
           <div>
             <label className="block text-sm font-bold text-gray-700 mb-2">
               المعدل التراكمي السابق (من 5.00)
@@ -231,7 +231,7 @@ export default function GPACalculator() {
         </div>
 
         {/* النتائج والمعدلات */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8 pt-6 border-t border-[#e6dfd5]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8 pt-6 border-t border-line">
           <div className="bg-gradient-to-br from-amber-500 to-amber-600 text-white p-6 rounded-3xl shadow-md text-center">
             <span className="text-xs opacity-90 font-medium">المعدل الفصلي المتوقع</span>
             <div className="text-4xl font-extrabold mt-2 mb-1">{semesterGPA}</div>
