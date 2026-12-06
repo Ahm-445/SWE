@@ -75,6 +75,8 @@ test("syncFromEdugate walks the site and builds a snapshot per campus", async ()
   global.fetch = fake.fetch;
   try {
     const snapshots = await syncFromEdugate({
+      pauseMs: 0,
+      retryDelayMs: 0,
       catalog: [{ code: "هاب ٤٨٢", name: "تفاعلية بين الانسان والحاسب", hours: 3 }],
     });
     assert.equal(snapshots.length, 2);
@@ -103,7 +105,7 @@ test("a garbled details answer is retried", async () => {
   const realFetch = global.fetch;
   global.fetch = fake.fetch;
   try {
-    const [male] = await syncFromEdugate({ catalog: catalog482, genders: ["male"] });
+    const [male] = await syncFromEdugate({ pauseMs: 0, retryDelayMs: 0, catalog: catalog482, genders: ["male"] });
     assert.equal(male.stats.failed, 0);
     assert.equal(male.courses[0].groups[0].components[0].options[0].section, "73342");
   } finally {
@@ -118,7 +120,7 @@ test("sync stops instead of saving mostly-broken data", async () => {
   const lines = [];
   try {
     await assert.rejects(
-      syncFromEdugate({ catalog: catalog482, genders: ["male"], debug: true, log: (line) => lines.push(line) }),
+      syncFromEdugate({ pauseMs: 0, retryDelayMs: 0, catalog: catalog482, genders: ["male"], debug: true, log: (line) => lines.push(line) }),
       /keeping the previous data/
     );
     assert.ok(lines.some((line) => line.includes("server busy")), "debug output shows the cause");

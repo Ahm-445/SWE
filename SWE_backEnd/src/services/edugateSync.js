@@ -44,7 +44,14 @@ class EdugateSession {
 
     for (let hop = 0; hop < 5; hop += 1) {
       options.headers.Cookie = [...this.cookies].map(([name, value]) => `${name}=${value}`).join("; ");
-      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(this.timeoutMs) });
+      let response;
+      try {
+        response = await fetch(url, { ...options, signal: AbortSignal.timeout(this.timeoutMs) });
+      } catch (error) {
+        // Node only says "fetch failed"; the real reason (timeout, refused, DNS, TLS) is in error.cause.
+        const cause = error.cause ? ` (${error.cause.code || error.cause.name || ""} ${error.cause.message || ""})`.replace(/\s+\)/, ")") : "";
+        throw new Error(`${error.message}${cause} for ${path}`);
+      }
       this.storeCookies(response);
       if (response.status >= 300 && response.status < 400 && response.headers.get("location")) {
         url = new URL(response.headers.get("location"), url).toString();
@@ -212,16 +219,30 @@ async function fetchCampusSections(gender, { onlyCodes, concurrency = 1, log = (
 }
 
 /** Downloads and builds snapshots for both campuses. */
-async function syncFromEdugate({ catalog, genders = ["male", "female"], log = () => {}, debug = false }) {
+async function syncFromEdugate({ catalog, genders = ["male", "female"], log = () => {}, debug = false, pauseMs = 15000, retryDelayMs = 30000 }) {
   const { courseKey } = require("./edugateParser");
   const wanted = new Set(catalog.map((course) => courseKey(course.code)));
   const snapshots = [];
-  for (const gender of genders) {
-    const { term, rows, details } = await fetchCampusSections(gender, {
-      onlyCodes: (code) => wanted.has(courseKey(code)),
-      log,
-      debug,
-    });
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  for (const [index, gender] of genders.entries()) {
+    // Edugate sometimes answers 404 to a fresh session right after a long run of requests,
+    // so give it a pause between campuses and retry a campus from scratch if it fails.
+    if (index > 0) await wait(pauseMs);
+    let result;
+    for (let attempt = 1; !result; attempt += 1) {
+      try {
+        result = await fetchCampusSections(gender, {
+          onlyCodes: (code) => wanted.has(courseKey(code)),
+          log,
+          debug,
+        });
+      } catch (error) {
+        if (attempt >= 3) throw error;
+        log(`${gender}: ${error.message}, retrying in ${(attempt * retryDelayMs) / 1000}s (try ${attempt + 1}/3)`);
+        await wait(attempt * retryDelayMs);
+      }
+    }
+    const { term, rows, details } = result;
     const snapshot = buildSnapshot({ term, gender, rows, details, catalog });
     if (!snapshot.courses.length) throw new Error(`No catalogue courses found for ${gender}`);
     snapshots.push(snapshot);
