@@ -12,6 +12,7 @@ const authRoutes = require('./routes/auth.js');
 const adminRoutes = require('./routes/admin.js');
 const courseRoutes = require("./routes/course.js");
 const planRoutes = require("./routes/plan.js");
+const { router: scheduleRoutes, runSync: syncSections } = require("./routes/schedule.js");
 
 
 const app = express();
@@ -65,6 +66,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/plan", planRoutes);
+app.use("/api/schedule", scheduleRoutes);
 
 const startServer = async () => {
   await connectDB();
@@ -76,6 +78,14 @@ const startServer = async () => {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
+
+  // Refresh Edugate sections periodically (seat status changes during registration).
+  // SECTION_SYNC_HOURS=0 turns it off; the admin page can also start a sync.
+  const syncHours = Number(process.env.SECTION_SYNC_HOURS ?? 12);
+  if (syncHours > 0) {
+    setTimeout(() => syncSections(), 60 * 1000);
+    setInterval(() => syncSections(), syncHours * 60 * 60 * 1000);
+  }
 };
 
 startServer();

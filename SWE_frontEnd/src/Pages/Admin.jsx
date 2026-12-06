@@ -7,6 +7,7 @@ import AdminStats from "../Components/admin/AdminStats";
 import AdminError from "../Components/admin/AdminError";
 import AdminCourseManagement from "../Components/admin/AdminCourseManagement";
 import AdminStudents from "../Components/admin/AdminStudents";
+import AdminSectionSync from "../Components/admin/AdminSectionSync";
 import { API_BASE as API_ROOT } from "../utils/api";
 
 export default function AdminDashboard() {
@@ -415,6 +416,8 @@ export default function AdminDashboard() {
         <AdminStats stats={stats}        />
 
         <AdminError error={error} />
+
+        <AdminSectionSync />
 
         <AdminCourseManagement selectedCourse={selectedCourse} setSelectedCourse={setSelectedCourse} courses={COURSES} courseError={courseError} courseLoading={courseLoading} contentForm={contentForm} setContentForm={setContentForm} savingContent={savingContent}
           onContentSubmit={handleContentSubmit}
