@@ -4,21 +4,9 @@ const SectionSnapshot = require("../models/SectionSnapshot");
 const { courses } = require("../data/curriculum");
 const { syncFromEdugate } = require("../services/edugateSync");
 const { ratingsForInstructors } = require("../services/instructorRatings");
+const { instructorsIn } = require("../services/sectionSnapshot");
 
 const router = express.Router();
-
-const instructorsIn = (snapshot) => {
-  const names = new Set();
-  for (const course of snapshot.courses || []) {
-    for (const group of course.groups) {
-      if (group.instructor) names.add(group.instructor);
-      for (const component of group.components) {
-        for (const option of component.options) if (option.instructor) names.add(option.instructor);
-      }
-    }
-  }
-  return [...names];
-};
 
 // Public: the latest sections for one campus, with instructor ratings attached.
 router.get("/sections", async (req, res) => {

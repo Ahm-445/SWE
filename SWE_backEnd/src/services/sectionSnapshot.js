@@ -120,4 +120,18 @@ function buildSnapshot({ term, gender, rows, details, catalog, syncedAt = new Da
   };
 }
 
-module.exports = { buildSnapshot, isReservedForOthers };
+/** Every instructor name in a snapshot (lectures and their linked activities). */
+function instructorsIn(snapshot) {
+  const names = new Set();
+  for (const course of snapshot?.courses || []) {
+    for (const group of course.groups || []) {
+      if (group.instructor) names.add(group.instructor);
+      for (const component of group.components || []) {
+        for (const option of component.options || []) if (option.instructor) names.add(option.instructor);
+      }
+    }
+  }
+  return [...names];
+}
+
+module.exports = { buildSnapshot, isReservedForOthers, instructorsIn };

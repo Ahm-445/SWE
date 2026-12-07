@@ -13,6 +13,8 @@ const adminRoutes = require('./routes/admin.js');
 const courseRoutes = require("./routes/course.js");
 const planRoutes = require("./routes/plan.js");
 const { router: scheduleRoutes, runSync: syncSections } = require("./routes/schedule.js");
+const { ensureEvaluationSchema } = require("./services/evaluationSchema.js");
+const { runRatingsSyncIfDue } = require("./services/ratingsJob.js");
 
 
 const app = express();
@@ -73,6 +75,7 @@ const startServer = async () => {
   
 
   await sequelize.sync();
+  await ensureEvaluationSchema();
   console.log("تمت مزامنة جداول قاعدة البيانات بنجاح 🚀");
 
   app.listen(PORT, () => {
@@ -85,6 +88,16 @@ const startServer = async () => {
   if (syncHours > 0) {
     setTimeout(() => syncSections(), 60 * 1000);
     setInterval(() => syncSections(), syncHours * 60 * 60 * 1000);
+  }
+
+  // Import unimake ratings when the last successful import is older than RATINGS_SYNC_DAYS (default 7).
+  // Checked every 6 hours, so a server that sleeps between visits still catches up when it wakes.
+  // RATINGS_SYNC_DAYS=0 turns it off; the admin page and `npm run sync:ratings` can start one too.
+  const ratingDays = Number(process.env.RATINGS_SYNC_DAYS ?? 7);
+  if (ratingDays > 0) {
+    const check = () => runRatingsSyncIfDue(ratingDays).catch((error) => console.error("Ratings sync check:", error.message));
+    setTimeout(check, 2 * 60 * 1000);
+    setInterval(check, 6 * 60 * 60 * 1000);
   }
 };
 

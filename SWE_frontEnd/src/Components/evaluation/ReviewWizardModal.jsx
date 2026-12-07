@@ -51,6 +51,7 @@ export default function ReviewWizardModal({
   const [subjectName, setSubjectName] = useState("");
   const [grade, setGrade] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const toggleTag = (tag) => {
     if (selectedTags.includes(tag)) {
@@ -62,6 +63,7 @@ export default function ReviewWizardModal({
 
   const handleSubmit = async () => {
     setSubmitting(true);
+    setSubmitError("");
 
     try {
       const res = await fetch(`${API_BASE}/review`, {
@@ -79,13 +81,16 @@ export default function ReviewWizardModal({
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
-      if (data.success) {
+      if (res.ok && data.success) {
         onSuccess(data.targetId);
+      } else {
+        // e.g. the review filter refused the comment
+        setSubmitError(data.error || "حدث خطأ أثناء حفظ التقييم");
       }
     } catch {
-      alert("حدث خطأ أثناء حفظ التقييم");
+      setSubmitError("حدث خطأ أثناء حفظ التقييم");
     } finally {
       setSubmitting(false);
     }
@@ -265,6 +270,12 @@ export default function ReviewWizardModal({
             </div>
           )}
         </div>
+
+        {submitError && (
+          <p className="px-5 py-3 text-xs font-bold text-red-700 bg-red-50 border-t border-red-100">
+            {submitError}
+          </p>
+        )}
 
         <div className="p-4 border-t border-gray-100 flex items-center justify-between bg-cream-50">
           {step > 1 ? (
